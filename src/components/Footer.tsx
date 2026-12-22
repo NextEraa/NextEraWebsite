@@ -1,7 +1,7 @@
 export function Footer() {
   return (
     <footer className="border-t border-[var(--border-subtle)] py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-5 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:px-8">
         <div className="flex items-center gap-2.5">
           <img
             src="/assets/nextera-logo.png"
