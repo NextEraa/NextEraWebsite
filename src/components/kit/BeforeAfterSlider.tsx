@@ -68,7 +68,7 @@ export function BeforeAfterSlider({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
       onKeyDown={handleKeyDown}
-      className="relative aspect-[16/10] w-full cursor-ew-resize select-none overflow-hidden rounded-[22px] border border-[var(--border-default)] bg-[#090a0d] shadow-[var(--shadow-window)] touch-none"
+      className="relative aspect-[16/10] h-full min-h-[340px] w-full cursor-ew-resize select-none overflow-hidden rounded-[22px] border border-[var(--border-default)] bg-[#090a0d] shadow-[var(--shadow-window)] touch-none"
     >
       {/* After image (full width base) */}
       <img

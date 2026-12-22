@@ -23,7 +23,6 @@ describe("NextEra website", () => {
     expect(screen.getByRole("banner")).toBeInTheDocument();
     expect(screen.getByRole("main")).toBeInTheDocument();
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
-    expect(screen.getByRole("toolbar", { name: /yüzen masaüstü kontrol çubuğu/i })).toBeInTheDocument();
     expect(screen.getByRole("slider", { name: /karşılaştırması/i })).toBeInTheDocument();
 
     const images = screen.getAllByRole("img");

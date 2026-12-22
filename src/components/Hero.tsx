@@ -43,11 +43,15 @@ export function Hero() {
       <div className="relative mx-auto w-full max-w-[1400px] px-5 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
           <m.div style={{ y: copyY }} className="lg:col-span-5">
+            <p className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+              NextEra
+            </p>
+
             <m.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 180, damping: 24 }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 px-4 py-1.5 text-sm font-medium text-[var(--text-secondary)]"
+              className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 px-4 py-1.5 text-sm font-medium text-[var(--text-secondary)]"
             >
               <span className="inline-flex h-3.5 items-center gap-[2.5px]" aria-hidden="true">
                 {WAVE_BARS.map((bar) => (
