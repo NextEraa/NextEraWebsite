@@ -67,16 +67,15 @@ export function Hero() {
               <span>Windows 10 / 11 · Masaüstü asistanı</span>
             </m.div>
 
-            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-[var(--text-primary)] sm:text-5xl xl:text-[3.75rem]">
+            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-5xl xl:text-[3.55rem]">
               <BlurTextReveal as="span" text="Sorunu sesli sor." className="block" />
               <span className="mt-1 block">
-                Yanıtı{" "}
                 <WordRotate
-                  words={["masaüstünde", "ekranı bölmeden", "anında"]}
+                  words={["Masaüstünde", "Ekranda", "Anında"]}
                   intervalMs={2600}
-                />{" "}
-                oku.
+                />
               </span>
+              <span className="mt-1 block">yanıtı oku.</span>
             </h1>
 
             <m.p
