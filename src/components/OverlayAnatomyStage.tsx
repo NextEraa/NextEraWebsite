@@ -32,6 +32,145 @@ const layers = [
   },
 ];
 
+function MobileOverlayStage() {
+  const mobileTrackRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: mobileTrackRef,
+    offset: ["start start", "end end"],
+  });
+
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 135,
+    damping: 25,
+    mass: 0.45,
+  });
+
+  const mainY = useTransform(smooth, [0, 0.14, 0.45, 0.68, 0.94], [0, 0, -24, -24, 0]);
+  const mainScale = useTransform(smooth, [0, 0.14, 0.45, 0.68, 0.94], [1, 1, 0.92, 0.92, 1]);
+  const mainRotateX = useTransform(smooth, [0, 0.14, 0.45, 0.68, 0.94], [0, 0, 6, 6, 0]);
+
+  const noteY = useTransform(smooth, [0, 0.14, 0.45, 0.68, 0.94], [0, 0, -48, -48, 0]);
+  const noteRotate = useTransform(smooth, [0, 0.14, 0.45, 0.68, 0.94], [0, 0, -1.8, -1.8, 0]);
+
+  const orbY = useTransform(smooth, [0, 0.14, 0.45, 0.68, 0.94], [0, 0, 46, 46, 0]);
+  const orbX = useTransform(smooth, [0, 0.14, 0.45, 0.68, 0.94], [0, 0, 12, 12, 0]);
+  const orbRotate = useTransform(smooth, [0, 0.14, 0.45, 0.68, 0.94], [0, 0, 3, 3, 0]);
+
+  const progressScaleX = useTransform(smooth, [0, 1], [0.06, 1]);
+  const haloOpacity = useTransform(smooth, [0, 0.14, 0.45, 0.72, 0.94], [0.35, 0.35, 0.95, 0.65, 1]);
+
+  return (
+    <div className="lg:hidden">
+      {/* Scroll-scrubbed 3D mobile exploded stage */}
+      <div ref={mobileTrackRef} className="relative h-[220vh]">
+        <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden px-4 sm:px-8">
+          <m.div
+            style={{ opacity: haloOpacity }}
+            className="studio-spotlight pointer-events-none absolute inset-0"
+            aria-hidden="true"
+          />
+
+          <div className="relative mx-auto w-full max-w-xl">
+            <div className="mb-6 flex items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-xs text-[var(--accent-ice)]">Masaüstü mimarisi</p>
+                <h2 className="mt-1 font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+                  Dört ayrı Windows penceresi, tek akış
+                </h2>
+              </div>
+              <div className="h-1 w-20 shrink-0 overflow-hidden rounded-full bg-[var(--border-subtle)]">
+                <m.div
+                  style={{ scaleX: progressScaleX }}
+                  className="h-full origin-left rounded-full bg-[var(--accent-ice)]"
+                />
+              </div>
+            </div>
+
+            <div className="relative mx-auto flex h-[340px] w-full items-center justify-center sm:h-[420px]">
+              {/* Layer 3: Reply card glides up above main window */}
+              <m.div
+                style={{ y: noteY, rotate: noteRotate }}
+                className="pointer-events-none absolute left-2 top-6 z-20 w-[72%] max-w-[290px] will-change-transform sm:left-6"
+              >
+                <img
+                  src="/assets/app-reply-card.png"
+                  alt="Ekran üstü NextEra yanıt kartı"
+                  width={476}
+                  height={88}
+                  className="w-full drop-shadow-[0_14px_24px_rgba(0,0,0,0.62)]"
+                />
+              </m.div>
+
+              {/* Layer 1: Main window with 3D perspective */}
+              <m.div
+                style={{
+                  y: mainY,
+                  scale: mainScale,
+                  rotateX: mainRotateX,
+                  transformPerspective: 1000,
+                }}
+                className="relative z-10 w-full max-w-[440px] overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[#090a0d] shadow-[var(--shadow-window)] will-change-transform"
+              >
+                <img
+                  src="/assets/app-main.png"
+                  alt="NextEra ana kontrol penceresi"
+                  width={1176}
+                  height={828}
+                  className="block h-auto w-full"
+                />
+              </m.div>
+
+              {/* Layer 2: Companion orb floats down-right with breathing animation */}
+              <m.div
+                style={{ x: orbX, y: orbY, rotate: orbRotate }}
+                className="pointer-events-none absolute bottom-4 right-2 z-30 will-change-transform sm:right-6"
+              >
+                <m.img
+                  src="/assets/app-companion-orb.png"
+                  alt="Yüzen NextEra mikrofon penceresi"
+                  width={170}
+                  height={181}
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+                  className="w-24 drop-shadow-[0_16px_28px_rgba(0,0,0,0.68)] sm:w-28"
+                />
+              </m.div>
+            </div>
+
+            <p className="mt-4 text-center font-mono text-xs text-[var(--text-muted)]">
+              Kaydırarak katmanları ayır
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Staggered layer descriptions below the sticky stage */}
+      <div className="mx-auto max-w-[1400px] px-4 pb-16 sm:px-8">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {layers.map((layer, idx) => (
+            <m.div
+              key={layer.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ type: "spring", stiffness: 180, damping: 24, delay: idx * 0.06 }}
+              className="liquid-glass rounded-2xl p-5"
+            >
+              <span className="font-mono text-xs text-[var(--accent-ice)]">{layer.tag}</span>
+              <h3 className="mt-1 font-display text-base font-semibold text-[var(--text-primary)]">
+                {layer.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {layer.detail}
+              </p>
+            </m.div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function OverlayAnatomyStage() {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
@@ -107,14 +246,12 @@ export function OverlayAnatomyStage() {
             </div>
 
             <div className="relative mx-auto flex h-[540px] w-full max-w-[1240px] items-center justify-center">
-              {/* Dynamic floor shadow ellipse */}
               <m.div
                 style={{ scaleX: shadowScale }}
                 className="pointer-events-none absolute bottom-5 h-10 w-[560px] rounded-full bg-black/45 blur-2xl"
                 aria-hidden="true"
               />
 
-              {/* Architectural SVG leader lines + glowing anchor nodes */}
               <svg
                 viewBox="0 0 1240 540"
                 className="pointer-events-none absolute inset-0 h-full w-full"
@@ -158,7 +295,6 @@ export function OverlayAnatomyStage() {
                 <m.circle cx="890" cy="435" r="3.5" fill="var(--accent-ice)" style={{ opacity: nodeOpacity }} />
               </svg>
 
-              {/* Layer 1: Real main desktop window with 3D perspective */}
               <m.div
                 style={{
                   y: mainY,
@@ -177,7 +313,6 @@ export function OverlayAnatomyStage() {
                 />
               </m.div>
 
-              {/* Layer 2: Real transparent Companion Orb cutout with gentle living float */}
               <m.div
                 style={{ x: orbX, y: orbY, rotate: orbRotate, scale: orbScale }}
                 className="pointer-events-none absolute bottom-8 right-[24%] z-30 will-change-transform"
@@ -193,7 +328,6 @@ export function OverlayAnatomyStage() {
                 />
               </m.div>
 
-              {/* Layer 3: Real transparent Reply Card cutout */}
               <m.div
                 style={{ x: noteX, y: noteY, rotate: noteRotate, scale: noteScale }}
                 className="pointer-events-none absolute bottom-10 left-[25%] z-20 will-change-transform"
@@ -207,7 +341,6 @@ export function OverlayAnatomyStage() {
                 />
               </m.div>
 
-              {/* Liquid-glass callout badges in outer columns */}
               <m.div
                 style={{ opacity: calloutOpacity, x: calloutLeftX }}
                 className="liquid-glass pointer-events-none absolute left-0 top-10 w-[232px] rounded-xl p-4 text-left"
@@ -264,58 +397,8 @@ export function OverlayAnatomyStage() {
         </div>
       </div>
 
-      {/* Mobile / tablet clean stacked version */}
-      <div className="mx-auto max-w-[1400px] px-5 py-16 sm:px-8 lg:hidden">
-        <p className="font-mono text-xs text-[var(--accent-ice)]">Masaüstü mimarisi</p>
-        <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tighter text-[var(--text-primary)] sm:text-3xl">
-          Dört ayrı Windows penceresi, tek akış
-        </h2>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
-          Ana pencereyi simge durumuna küçültsen bile ses kısayolu ve ekran üstü yanıtlar çalışmaya
-          devam eder.
-        </p>
-
-        <div className="mt-8 flex flex-col items-center gap-6 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5">
-          <img
-            src="/assets/app-main.png"
-            alt="NextEra ana kontrol penceresi"
-            width={1176}
-            height={828}
-            className="w-full rounded-xl border border-[var(--border-subtle)]"
-          />
-          <img
-            src="/assets/app-reply-card.png"
-            alt="Ekran üstü NextEra yanıt kartı"
-            width={476}
-            height={88}
-            className="w-full max-w-md"
-          />
-          <img
-            src="/assets/app-companion-orb.png"
-            alt="Yüzen NextEra mikrofon penceresi"
-            width={170}
-            height={181}
-            className="w-32"
-          />
-        </div>
-
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {layers.map((layer) => (
-            <div
-              key={layer.id}
-              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
-            >
-              <span className="font-mono text-[11px] text-[var(--accent-ice)]">{layer.tag}</span>
-              <h3 className="mt-0.5 font-display text-sm font-semibold text-[var(--text-primary)]">
-                {layer.title}
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                {layer.detail}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* Mobile / tablet scroll-scrubbed 3D stage */}
+      <MobileOverlayStage />
     </section>
   );
 }
