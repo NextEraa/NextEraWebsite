@@ -1,38 +1,10 @@
 import { useRef } from "react";
 import { m, useScroll, useSpring, useTransform } from "framer-motion";
-
-const layers = [
-  {
-    id: "main",
-    tag: "01",
-    title: "Ana kontrol penceresi",
-    detail:
-      "Tek kartta Konuş, Gemini, Mikrofon ve Durdur düğmeleri. Hemen altında GPT-6.1 Terra sağlayıcı seçimi ve ayrıntılı yönlendirme anahtarı durur.",
-  },
-  {
-    id: "companion",
-    tag: "02",
-    title: "Yüzen mikrofon penceresi",
-    detail:
-      "Konuşurken veya canlı ekran açıkken sağ altta belirir. Sürüklenip masaüstünün istediğin köşesine bırakılabilir.",
-  },
-  {
-    id: "note",
-    tag: "03",
-    title: "Ekran üstü yanıt kartı",
-    detail:
-      "Gemini Live’dan ilk metin geldiğinde yaklaşık 80 ms aralıkla güncellenir, tamamlandıktan 10 saniye sonra kapanır.",
-  },
-  {
-    id: "guide",
-    tag: "04",
-    title: "Bağımsız hedef işareti",
-    detail:
-      "“Kaydet düğmesini okla göster” dediğinde sistem imlecine dokunmadan hedefi en fazla 8 saniye işaretler.",
-  },
-];
+import { useLanguage } from "../i18n/translations";
+import { assetUrl } from "../lib/assetUrl";
 
 function MobileOverlayStage() {
+  const { t } = useLanguage();
   const mobileTrackRef = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: mobileTrackRef,
@@ -61,7 +33,6 @@ function MobileOverlayStage() {
 
   return (
     <div className="lg:hidden">
-      {/* Scroll-scrubbed 3D mobile exploded stage */}
       <div ref={mobileTrackRef} className="relative h-[220vh]">
         <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden px-4 sm:px-8">
           <m.div
@@ -73,9 +44,9 @@ function MobileOverlayStage() {
           <div className="relative mx-auto w-full max-w-xl">
             <div className="mb-6 flex items-end justify-between gap-4">
               <div>
-                <p className="font-mono text-xs text-[var(--accent-ice)]">Masaüstü mimarisi</p>
+                <p className="font-mono text-xs text-[var(--accent-ice)]">{t.overlay.eyebrow}</p>
                 <h2 className="mt-1 font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-                  Dört ayrı Windows penceresi, tek akış
+                  {t.overlay.title}
                 </h2>
               </div>
               <div className="h-1 w-20 shrink-0 overflow-hidden rounded-full bg-[var(--border-subtle)]">
@@ -87,21 +58,19 @@ function MobileOverlayStage() {
             </div>
 
             <div className="relative mx-auto flex h-[340px] w-full items-center justify-center sm:h-[420px]">
-              {/* Layer 3: Reply card glides up above main window */}
               <m.div
                 style={{ y: noteY, rotate: noteRotate }}
                 className="pointer-events-none absolute left-2 top-6 z-20 w-[72%] max-w-[290px] will-change-transform sm:left-6"
               >
                 <img
-                  src="/assets/app-reply-card.png"
-                  alt="Ekran üstü NextEra yanıt kartı"
+                  src={assetUrl("assets/app-reply-card.png")}
+                  alt={t.overlay.altReply}
                   width={476}
                   height={88}
                   className="w-full drop-shadow-[0_14px_24px_rgba(0,0,0,0.62)]"
                 />
               </m.div>
 
-              {/* Layer 1: Main window with 3D perspective */}
               <m.div
                 style={{
                   y: mainY,
@@ -112,22 +81,21 @@ function MobileOverlayStage() {
                 className="relative z-10 w-full max-w-[440px] overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[#090a0d] shadow-[var(--shadow-window)] will-change-transform"
               >
                 <img
-                  src="/assets/app-main.png"
-                  alt="NextEra ana kontrol penceresi"
+                  src={assetUrl("assets/app-main.png")}
+                  alt={t.overlay.altMain}
                   width={1176}
                   height={828}
                   className="block h-auto w-full"
                 />
               </m.div>
 
-              {/* Layer 2: Companion orb floats down-right with breathing animation */}
               <m.div
                 style={{ x: orbX, y: orbY, rotate: orbRotate }}
                 className="pointer-events-none absolute bottom-4 right-2 z-30 will-change-transform sm:right-6"
               >
                 <m.img
-                  src="/assets/app-companion-orb.png"
-                  alt="Yüzen NextEra mikrofon penceresi"
+                  src={assetUrl("assets/app-companion-orb.png")}
+                  alt={t.overlay.altOrb}
                   width={170}
                   height={181}
                   animate={{ y: [0, -5, 0] }}
@@ -138,16 +106,15 @@ function MobileOverlayStage() {
             </div>
 
             <p className="mt-4 text-center font-mono text-xs text-[var(--text-muted)]">
-              Kaydırarak katmanları ayır
+              {t.overlay.scrollHint}
             </p>
           </div>
         </div>
       </div>
 
-      {/* Staggered layer descriptions below the sticky stage */}
       <div className="mx-auto max-w-[1400px] px-4 pb-16 sm:px-8">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {layers.map((layer, idx) => (
+          {t.overlay.layers.map((layer, idx) => (
             <m.div
               key={layer.id}
               initial={{ opacity: 0, y: 16 }}
@@ -172,6 +139,7 @@ function MobileOverlayStage() {
 }
 
 export function OverlayAnatomyStage() {
+  const { t } = useLanguage();
   const trackRef = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -184,7 +152,6 @@ export function OverlayAnatomyStage() {
     mass: 0.45,
   });
 
-  // 3-phase 3D exploded choreography: Assembled -> Exploded 3D Anatomy -> Magnetic Reassembly
   const mainY = useTransform(smooth, [0, 0.14, 0.44, 0.66, 0.94], [0, 0, -44, -44, 0]);
   const mainScale = useTransform(smooth, [0, 0.14, 0.44, 0.66, 0.94], [1, 1, 0.85, 0.85, 1]);
   const mainRotateX = useTransform(smooth, [0, 0.14, 0.44, 0.66, 0.94], [0, 0, 7, 7, 0]);
@@ -208,9 +175,10 @@ export function OverlayAnatomyStage() {
   const haloOpacity = useTransform(smooth, [0, 0.14, 0.45, 0.72, 0.94], [0.35, 0.35, 0.95, 0.65, 1]);
   const progressBarScaleX = useTransform(smooth, [0, 1], [0.06, 1]);
 
+  const layers = t.overlay.layers;
+
   return (
     <section id="katmanlar" className="border-b border-[var(--border-subtle)]">
-      {/* Desktop scroll-scrubbed 3D stage */}
       <div ref={trackRef} className="relative hidden h-[290vh] lg:block">
         <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden px-6 xl:px-10">
           <m.div
@@ -222,19 +190,17 @@ export function OverlayAnatomyStage() {
           <div className="relative mx-auto w-full max-w-[1400px]">
             <div className="mb-7 flex items-end justify-between gap-8">
               <div>
-                <p className="font-mono text-xs text-[var(--accent-ice)]">Masaüstü mimarisi</p>
+                <p className="font-mono text-xs text-[var(--accent-ice)]">{t.overlay.eyebrow}</p>
                 <h2 className="mt-1.5 font-display text-3xl font-semibold tracking-tighter text-[var(--text-primary)]">
-                  Dört ayrı Windows penceresi, tek akış
+                  {t.overlay.title}
                 </h2>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
-                  Aşağı kaydırdıkça NextEra’nın birlikte çalıştırdığı katmanlar ayrılır. Ana
-                  pencereyi simge durumuna küçültsen bile ses kısayolu ve ekran üstü yanıtlar
-                  çalışmaya devam eder.
+                  {t.overlay.description}
                 </p>
               </div>
               <div className="flex flex-col items-end gap-2">
                 <span className="font-mono text-xs text-[var(--text-muted)]">
-                  Kaydırarak katmanları ayır
+                  {t.overlay.scrollHint}
                 </span>
                 <div className="h-1 w-36 overflow-hidden rounded-full bg-[var(--border-subtle)]">
                   <m.div
@@ -305,8 +271,8 @@ export function OverlayAnatomyStage() {
                 className="relative z-10 w-[530px] overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[#090a0d] shadow-[var(--shadow-window)] will-change-transform"
               >
                 <img
-                  src="/assets/app-main.png"
-                  alt="NextEra ana kontrol penceresi"
+                  src={assetUrl("assets/app-main.png")}
+                  alt={t.overlay.altMain}
                   width={1176}
                   height={828}
                   className="block h-auto w-full"
@@ -318,8 +284,8 @@ export function OverlayAnatomyStage() {
                 className="pointer-events-none absolute bottom-8 right-[24%] z-30 will-change-transform"
               >
                 <m.img
-                  src="/assets/app-companion-orb.png"
-                  alt="Yüzen NextEra mikrofon penceresi"
+                  src={assetUrl("assets/app-companion-orb.png")}
+                  alt={t.overlay.altOrb}
                   width={170}
                   height={181}
                   animate={{ y: [0, -5, 0] }}
@@ -333,8 +299,8 @@ export function OverlayAnatomyStage() {
                 className="pointer-events-none absolute bottom-10 left-[25%] z-20 will-change-transform"
               >
                 <img
-                  src="/assets/app-reply-card.png"
-                  alt="Ekran üstü NextEra yanıt kartı"
+                  src={assetUrl("assets/app-reply-card.png")}
+                  alt={t.overlay.altReply}
                   width={476}
                   height={88}
                   className="w-[315px] drop-shadow-[0_18px_30px_rgba(0,0,0,0.6)]"
@@ -397,7 +363,6 @@ export function OverlayAnatomyStage() {
         </div>
       </div>
 
-      {/* Mobile / tablet scroll-scrubbed 3D stage */}
       <MobileOverlayStage />
     </section>
   );

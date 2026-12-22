@@ -1,79 +1,18 @@
 import { useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { CursorClick, Microphone, ShieldCheck, StopCircle } from "@phosphor-icons/react";
+import { useLanguage } from "../i18n/translations";
+import { assetUrl } from "../lib/assetUrl";
 import { AnimatedTabs } from "./kit/AnimatedTabs";
 import { ImageRevealCurtain } from "./kit/ImageRevealCurtain";
 import { SpotlightCard } from "./kit/SpotlightCard";
 
-interface VoiceScenario {
-  id: string;
-  label: string;
-  spoken: string;
-  route: string;
-  onScreen: string;
-  detail: string;
-}
-
-const SCENARIOS: VoiceScenario[] = [
-  {
-    id: "explain",
-    label: "Hata sor",
-    spoken: "“Bu hata ne anlama geliyor?”",
-    route: "Gemini Live",
-    onScreen: "Ekran kartında kısa yanıt akışı",
-    detail:
-      "Yanıt sesli okunmaz; masaüstünün üzerinde 80 ms aralıkla yazılı olarak akar ve iş bitince 10 saniye içinde kendiliğinden kapanır.",
-  },
-  {
-    id: "pointer",
-    label: "Ekranda göster",
-    spoken: "“Kaydet düğmesini okla göster.”",
-    route: "Hedef işareti",
-    onScreen: "8 saniyelik geçici ok",
-    detail:
-      "İstediğin düğmenin veya alanın yanında geçici bir hedef işareti belirir. Sistem imleci yerinden oynamaz, kontrol sende kalır.",
-  },
-  {
-    id: "terra",
-    label: "Terra’ya devret",
-    spoken: "“Terra, bu hatanın kaynağını incele.”",
-    route: "GPT-6.1 Terra",
-    onScreen: "Arka planda derin inceleme",
-    detail:
-      "Uzun kod veya proje incelemesi gerektiğinde görev GPT-6.1 Terra’ya aktarılır. Codex aboneliği veya OpenAI API anahtarı üzerinden çalışır.",
-  },
-];
-
-const FLOW_STEPS = [
-  {
-    step: "01",
-    title: "Gemini anahtarını bağla",
-    text: "Anahtar diske yazılmaz, yalnızca oturum boyunca bellekte tutulur.",
-    icon: ShieldCheck,
-  },
-  {
-    step: "02",
-    title: "Pencereyi seç ve paylaş",
-    text: "Önce yerel önizleme açılır. Canlı akış onay kutusunu işaretlediğinde başlar.",
-    icon: CursorClick,
-  },
-  {
-    step: "03",
-    title: "Kısayolla veya simgeyle konuş",
-    text: "Ctrl+Alt+Space veya yüzen simgeyle 30 saniyeye kadar konuşabilirsin.",
-    icon: Microphone,
-  },
-  {
-    step: "04",
-    title: "Tek hamlede durdur",
-    text: "Ctrl+Alt+Backspace ya da Durdur düğmesi tüm akışı anında iptal eder.",
-    icon: StopCircle,
-  },
-];
+const STEP_ICONS = [ShieldCheck, CursorClick, Microphone, StopCircle];
 
 export function HowToUseSection() {
-  const [activeId, setActiveId] = useState<string>(SCENARIOS[0].id);
-  const current = SCENARIOS.find((item) => item.id === activeId) ?? SCENARIOS[0];
+  const { t } = useLanguage();
+  const [activeId, setActiveId] = useState<string>("explain");
+  const current = t.howToUse.scenarios.find((item) => item.id === activeId) ?? t.howToUse.scenarios[0];
 
   return (
     <section
@@ -90,20 +29,20 @@ export function HowToUseSection() {
           className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
         >
           <div className="max-w-xl">
-            <p className="font-mono text-xs text-[var(--accent-ice)]">Nasıl çalışır</p>
+            <p className="font-mono text-xs text-[var(--accent-ice)]">{t.howToUse.eyebrow}</p>
             <h2
               id="how-to-use-heading"
               className="mt-2 font-display text-4xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl"
             >
-              Üç farklı konuşma şekli, tek kısayol.
+              {t.howToUse.title}
             </h2>
           </div>
 
           <AnimatedTabs
-            tabs={SCENARIOS.map((s) => ({ id: s.id, label: s.label }))}
+            tabs={t.howToUse.scenarios.map((s) => ({ id: s.id, label: s.label }))}
             activeId={activeId}
             onChange={setActiveId}
-            ariaLabel="Sesli komut örnekleri"
+            ariaLabel={t.howToUse.tabsAria}
           />
         </m.div>
 
@@ -111,7 +50,7 @@ export function HowToUseSection() {
           <SpotlightCard className="p-7 sm:p-9 lg:col-span-5">
             <AnimatePresence mode="wait">
               <m.div
-                key={current.id}
+                key={`${current.id}-${current.label}`}
                 initial={{ opacity: 0, y: 12, filter: "blur(4px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
@@ -142,26 +81,25 @@ export function HowToUseSection() {
             </AnimatePresence>
 
             <div className="mt-7 flex flex-wrap gap-3 border-t border-[var(--border-subtle)] pt-4 font-mono text-xs text-[var(--text-muted)]">
-              <span>Ctrl+Alt+Space · Konuş</span>
+              <span>{t.howToUse.shortcutTalk}</span>
               <span>·</span>
-              <span>Ctrl+Alt+Backspace · Durdur</span>
+              <span>{t.howToUse.shortcutStop}</span>
             </div>
           </SpotlightCard>
 
           <div className="lg:col-span-7">
             <ImageRevealCurtain
-              src="/assets/desktop-overlay.png"
-              alt="NextEra masaüstü yerleşimi ve açık pencerenin yanındaki ekran yanıtı"
+              src={assetUrl("assets/desktop-overlay.png")}
+              alt={t.howToUse.altOverlay}
               width={1200}
               height={750}
             />
           </div>
         </div>
 
-        {/* Borderless hairline architectural rail */}
         <div className="mt-16 grid grid-cols-1 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] md:grid-cols-2 md:divide-y-0 lg:grid-cols-4 lg:divide-x">
-          {FLOW_STEPS.map((item, idx) => {
-            const Icon = item.icon;
+          {t.howToUse.steps.map((item, idx) => {
+            const Icon = STEP_ICONS[idx] ?? ShieldCheck;
             return (
               <m.div
                 key={item.step}

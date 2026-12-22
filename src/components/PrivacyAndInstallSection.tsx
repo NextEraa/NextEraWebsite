@@ -9,40 +9,14 @@ import {
   LockKey,
   TerminalWindow,
 } from "@phosphor-icons/react";
+import { useLanguage } from "../i18n/translations";
+import { assetUrl } from "../lib/assetUrl";
 import { MagneticLink } from "./kit/MagneticButton";
 
-const PRIVACY_ITEMS = [
-  {
-    icon: LockKey,
-    title: "Anahtarlar yalnız bellekte",
-    body: "API anahtarları uygulama açık olduğu sürece bellekte tutulur, düz metin olarak diske yazılmaz.",
-  },
-  {
-    icon: Eye,
-    title: "Önce yerel önizleme, en fazla 1 kare/sn",
-    body: "Pencere seçtiğinde görüntü hemen dışarı gitmez. Canlı aktarım onay kutusuyla başlar ve saniyede en fazla 1 JPEG karesi gönderilir.",
-  },
-  {
-    icon: Cursor,
-    title: "Fare kontrolü hep sende",
-    body: "Ekranda düğme işaretlenirken geçici bir ok çizilir; sistem imleci hareket etmez ve senin yerine tıklama yapılmaz.",
-  },
-];
-
-const COMMANDS = [
-  {
-    id: "desktop",
-    label: "Kaynak koddan masaüstü uygulaması",
-    command: "cargo run --locked",
-  },
-  {
-    id: "headless",
-    label: "Yalnızca yerel arka plan hizmeti",
-    command: "cargo run --locked -- --headless",
-  },
-];
+const PRIVACY_ICONS = [LockKey, Eye, Cursor];
 
 export function PrivacyAndInstallSection() {
+  const { t } = useLanguage();
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
 
@@ -81,9 +55,11 @@ export function PrivacyAndInstallSection() {
               viewport={{ once: true, amount: 0.35 }}
               transition={{ type: "spring", stiffness: 170, damping: 26 }}
             >
-              <p className="font-mono text-xs text-[var(--accent-ice)]">Gizlilik ve sınırlar</p>
+              <p className="font-mono text-xs text-[var(--accent-ice)]">
+                {t.install.privacyEyebrow}
+              </p>
               <h2 className="mt-2 font-display text-3xl font-semibold tracking-tighter text-[var(--text-primary)]">
-                Ne gönderildiği her an belli.
+                {t.install.privacyTitle}
               </h2>
             </m.div>
 
@@ -91,8 +67,8 @@ export function PrivacyAndInstallSection() {
               role="list"
               className="mt-8 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)]"
             >
-              {PRIVACY_ITEMS.map((item, idx) => {
-                const Icon = item.icon;
+              {t.install.privacyItems.map((item, idx) => {
+                const Icon = PRIVACY_ICONS[idx] ?? LockKey;
                 return (
                   <m.li
                     key={item.title}
@@ -134,28 +110,31 @@ export function PrivacyAndInstallSection() {
             >
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <p className="font-mono text-xs text-[var(--accent-ice)]">Windows kurulumu</p>
+                  <p className="font-mono text-xs text-[var(--accent-ice)]">
+                    {t.install.installEyebrow}
+                  </p>
                   <h2
                     id="install-heading"
                     className="mt-2 font-display text-2xl font-semibold tracking-tighter text-[var(--text-primary)] sm:text-3xl"
                   >
-                    Tek çalıştırılabilir dosya ya da kaynak kod.
+                    {t.install.installTitle}
                   </h2>
                 </div>
                 <m.img
-                  src="/assets/nextera-logo.png"
+                  src={assetUrl("assets/nextera-logo.png")}
                   alt=""
-                  width={42}
-                  height={42}
+                  width={44}
+                  height={44}
                   whileHover={{ rotate: 12, scale: 1.08 }}
                   transition={{ type: "spring", stiffness: 260, damping: 18 }}
-                  className="hidden h-10 w-10 shrink-0 object-contain sm:block"
+                  className="hidden h-11 w-11 shrink-0 object-contain sm:block"
                 />
               </div>
 
               <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-[var(--text-secondary)]">
-                Hazır <code className="font-mono text-[var(--text-primary)]">nextera.exe</code>{" "}
-                paketi Windows 10/11 üzerinde Microsoft Edge WebView2 Runtime ile doğrudan açılır.
+                {t.install.installBodyPre}
+                <code className="font-mono text-[var(--text-primary)]">nextera.exe</code>
+                {t.install.installBodyPost}
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -166,7 +145,7 @@ export function PrivacyAndInstallSection() {
                   className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-cta)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-cta-fg)] transition-opacity hover:opacity-90"
                 >
                   <DownloadSimple size={16} weight="bold" aria-hidden="true" />
-                  <span>Windows sürümünü indir</span>
+                  <span>{t.install.downloadBtn}</span>
                 </MagneticLink>
 
                 <MagneticLink
@@ -176,12 +155,12 @@ export function PrivacyAndInstallSection() {
                   className="inline-flex items-center gap-2 rounded-full border border-[var(--border-default)] px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)]"
                 >
                   <TerminalWindow size={16} weight="regular" aria-hidden="true" />
-                  <span>GitHub deposunu aç</span>
+                  <span>{t.install.repoBtn}</span>
                 </MagneticLink>
               </div>
 
               <div className="mt-7 space-y-3 border-t border-[var(--border-subtle)] pt-6">
-                {COMMANDS.map((item) => {
+                {t.install.commands.map((item) => {
                   const isCopied = copiedId === item.id;
                   return (
                     <div
@@ -193,7 +172,7 @@ export function PrivacyAndInstallSection() {
                         <button
                           type="button"
                           onClick={() => void handleCopy(item.id, item.command)}
-                          aria-label={`${item.command} komutunu kopyala`}
+                          aria-label={`${item.command} ${t.install.copyAriaSuffix}`}
                           className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-default)] hover:text-[var(--text-primary)] active:scale-[0.95]"
                         >
                           <AnimatePresence mode="wait" initial={false}>
@@ -212,7 +191,7 @@ export function PrivacyAndInstallSection() {
                                   className="text-[var(--status-live)]"
                                   aria-hidden="true"
                                 />
-                                <span>Kopyalandı</span>
+                                <span>{t.install.copied}</span>
                               </m.span>
                             ) : (
                               <m.span
@@ -224,7 +203,7 @@ export function PrivacyAndInstallSection() {
                                 className="inline-flex items-center gap-1.5"
                               >
                                 <Copy size={13} weight="regular" aria-hidden="true" />
-                                <span>Kopyala</span>
+                                <span>{t.install.copy}</span>
                               </m.span>
                             )}
                           </AnimatePresence>

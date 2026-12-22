@@ -9,19 +9,7 @@ import {
   useTransform,
   useVelocity,
 } from "framer-motion";
-
-const ITEMS = [
-  "Ctrl+Alt+Space",
-  "80 ms ekran yanıtı",
-  "1 kare / sn canlı akış",
-  "GPT-6.1 Terra",
-  "Gemini Live",
-  "ChatGPT · Codex",
-  "Google · Antigravity",
-  "Qwen Code",
-  "Ollama yerel",
-  "Apache-2.0",
-];
+import { useLanguage } from "../../i18n/translations";
 
 function wrapValue(min: number, max: number, value: number) {
   const range = max - min;
@@ -29,6 +17,7 @@ function wrapValue(min: number, max: number, value: number) {
 }
 
 export function KineticMarquee() {
+  const { t } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const baseX = useMotionValue(0);
   const { scrollY } = useScroll();
@@ -68,10 +57,13 @@ export function KineticMarquee() {
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-[var(--bg-canvas)] to-transparent" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[var(--bg-canvas)] to-transparent" />
 
-      <m.div style={{ x }} className="flex w-max items-center gap-8 whitespace-nowrap will-change-transform">
+      <m.div
+        style={{ x }}
+        className="flex w-max items-center gap-8 whitespace-nowrap will-change-transform"
+      >
         {[0, 1].map((dup) => (
           <div key={dup} className="flex items-center gap-8">
-            {ITEMS.map((item) => (
+            {t.marquee.map((item) => (
               <span
                 key={`${dup}-${item}`}
                 className="inline-flex items-center gap-8 font-mono text-xs text-[var(--text-muted)]"
