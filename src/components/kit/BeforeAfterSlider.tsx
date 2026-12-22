@@ -68,7 +68,7 @@ export function BeforeAfterSlider({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
       onKeyDown={handleKeyDown}
-      className="relative aspect-[16/10] h-full min-h-[340px] w-full cursor-ew-resize select-none overflow-hidden rounded-[22px] border border-[var(--border-default)] bg-[#090a0d] shadow-[var(--shadow-window)] touch-none"
+      className="relative aspect-[16/10] h-full min-h-[240px] w-full cursor-ew-resize select-none overflow-hidden rounded-[22px] border border-[var(--border-default)] bg-[#090a0d] shadow-[var(--shadow-window)] touch-none sm:min-h-[340px]"
     >
       {/* After image (full width base) */}
       <img
@@ -88,10 +88,10 @@ export function BeforeAfterSlider({
       />
 
       {/* Labels */}
-      <span className="pointer-events-none absolute left-4 top-4 rounded-full border border-white/15 bg-[#090a0d]/80 px-3 py-1 font-mono text-xs text-white/90 backdrop-blur-md">
+      <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/15 bg-[#090a0d]/80 px-2.5 py-0.5 font-mono text-[11px] text-white/90 backdrop-blur-md sm:left-4 sm:top-4 sm:px-3 sm:py-1 sm:text-xs">
         {beforeLabel}
       </span>
-      <span className="pointer-events-none absolute right-4 top-4 rounded-full border border-white/15 bg-[#090a0d]/80 px-3 py-1 font-mono text-xs text-white/90 backdrop-blur-md">
+      <span className="pointer-events-none absolute right-3 top-3 rounded-full border border-white/15 bg-[#090a0d]/80 px-2.5 py-0.5 font-mono text-[11px] text-white/90 backdrop-blur-md sm:right-4 sm:top-4 sm:px-3 sm:py-1 sm:text-xs">
         {afterLabel}
       </span>
 

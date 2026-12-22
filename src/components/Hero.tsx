@@ -47,7 +47,7 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none relative mx-auto mb-6 w-full max-w-[1400px] select-none px-4 text-center sm:mb-10 sm:px-8"
       >
-        <p className="font-display text-[clamp(4.2rem,16vw,13.5rem)] font-bold leading-[0.84] tracking-[-0.045em] text-[var(--text-primary)]/[0.08] [mask-image:linear-gradient(to_bottom,black_45%,transparent_100%)]">
+        <p className="font-display text-[clamp(3.6rem,17vw,13.5rem)] font-bold leading-[0.84] tracking-[-0.045em] text-[var(--text-primary)]/[0.08] [mask-image:linear-gradient(to_bottom,black_45%,transparent_100%)]">
           NextEra
         </p>
       </m.div>
@@ -137,7 +137,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 150, damping: 24, delay: 0.26 }}
-              className="mt-10 grid grid-cols-3 gap-4 border-t border-[var(--border-subtle)] pt-6 text-sm"
+              className="mt-10 grid grid-cols-3 gap-2.5 border-t border-[var(--border-subtle)] pt-6 text-xs sm:gap-4 sm:text-sm"
             >
               <div>
                 <dt className="text-xs text-[var(--text-muted)]">Kısayol</dt>
