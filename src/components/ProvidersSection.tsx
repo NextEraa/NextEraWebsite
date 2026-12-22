@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { m } from "framer-motion";
-import { KeyRound, Terminal, Laptop, Sparkles } from "lucide-react";
+import { Key, Laptop, Sparkle, TerminalWindow } from "@phosphor-icons/react";
 import { AnimatedTabs } from "./kit/AnimatedTabs";
-import { SpotlightCard } from "./kit/SpotlightCard";
 
 type ProviderCategory = "all" | "api" | "subscription" | "local";
 
@@ -83,90 +82,105 @@ export function ProvidersSection() {
     <section
       id="saglayicilar"
       aria-labelledby="providers-heading"
-      className="relative overflow-x-clip border-b border-[var(--border-subtle)] py-20 sm:py-28"
+      className="relative overflow-x-clip border-b border-[var(--border-subtle)] py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+        {/* Asymmetric 4/8 split directory (replaces generic 3-column card grid) */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
             <p className="font-mono text-xs text-[var(--accent-ice)]">Sağlayıcılar</p>
             <h2
               id="providers-heading"
-              className="mt-2 font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+              className="mt-2 font-display text-3xl font-semibold tracking-tighter text-[var(--text-primary)] sm:text-4xl"
             >
               Kendi anahtarınla, mevcut aboneliğinle ya da yerelde.
             </h2>
+            <p className="mt-4 max-w-[42ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+              Tek bir modele kilitlenmezsin. İstersen API anahtarı gir, istersen bilgisayarda zaten
+              açık olan CLI oturumlarını kullan.
+            </p>
+
+            <div className="mt-6">
+              <AnimatedTabs
+                tabs={FILTERS}
+                activeId={filter}
+                onChange={setFilter}
+                ariaLabel="Sağlayıcı kategorileri"
+              />
+            </div>
+
+            <div className="liquid-glass mt-8 rounded-2xl p-5">
+              <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--accent-ice)]">
+                <Sparkle size={14} weight="fill" aria-hidden="true" />
+                <span>Arka plan inceleme · GPT-6.1 Terra</span>
+              </div>
+              <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Ayarlardan{" "}
+                <strong className="font-medium text-[var(--text-primary)]">
+                  “Ayrıntılı incelemeleri Terra’ya yönlendir”
+                </strong>{" "}
+                seçeneğini açtığında, uzun kod veya hata analizleri konuşma sırasında arka planda
+                Terra’ya devredilir.
+              </p>
+            </div>
           </div>
 
-          <AnimatedTabs
-            tabs={FILTERS}
-            activeId={filter}
-            onChange={setFilter}
-            ariaLabel="Sağlayıcı kategorileri"
-          />
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((provider, idx) => {
-            const Icon =
-              provider.category === "api"
-                ? KeyRound
-                : provider.category === "subscription"
-                  ? Terminal
-                  : Laptop;
-            return (
-              <m.div
-                key={provider.name}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.35,
-                  delay: Math.min(idx * 0.04, 0.2),
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              >
-                <SpotlightCard className="flex h-full flex-col justify-between p-5">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
+          <div className="lg:col-span-8">
+            <ul
+              role="list"
+              className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]"
+            >
+              {visible.map((provider, idx) => {
+                const Icon =
+                  provider.category === "api"
+                    ? Key
+                    : provider.category === "subscription"
+                      ? TerminalWindow
+                      : Laptop;
+                return (
+                  <m.li
+                    key={provider.name}
+                    layout
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 200,
+                      damping: 26,
+                      delay: Math.min(idx * 0.03, 0.16),
+                    }}
+                    className="grid grid-cols-1 items-baseline gap-2 py-5 sm:grid-cols-12 sm:gap-6"
+                  >
+                    <div className="flex items-center gap-2.5 sm:col-span-4">
+                      <Icon
+                        size={16}
+                        weight="regular"
+                        className="shrink-0 text-[var(--accent-ice)]"
+                        aria-hidden="true"
+                      />
                       <h3 className="font-display text-base font-semibold text-[var(--text-primary)]">
                         {provider.name}
                       </h3>
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/80 px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
-                        <Icon className="h-3 w-3" aria-hidden="true" />
-                        {provider.categoryLabel}
-                      </span>
                     </div>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+
+                    <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:col-span-5">
                       {provider.note}
                     </p>
-                  </div>
 
-                  <div className="mt-4 border-t border-[var(--border-subtle)] pt-3">
-                    <code className="font-mono text-xs text-[var(--text-muted)]">
-                      {provider.auth}
-                    </code>
-                  </div>
-                </SpotlightCard>
-              </m.div>
-            );
-          })}
-        </div>
-
-        <SpotlightCard className="mt-6 p-6">
-          <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--accent-ice)]">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            Arka plan inceleme · GPT-6.1 Terra
+                    <div className="flex items-center justify-between gap-2 sm:col-span-3 sm:flex-col sm:items-end">
+                      <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                        {provider.categoryLabel}
+                      </span>
+                      <code className="font-mono text-xs text-[var(--text-secondary)]">
+                        {provider.auth}
+                      </code>
+                    </div>
+                  </m.li>
+                );
+              })}
+            </ul>
           </div>
-          <p className="mt-2 max-w-4xl text-sm leading-relaxed text-[var(--text-secondary)]">
-            Ayarlardan{" "}
-            <strong className="font-medium text-[var(--text-primary)]">
-              “Ayrıntılı incelemeleri Terra’ya yönlendir”
-            </strong>{" "}
-            seçeneğini açtığında, karmaşık kod veya hata analizleri konuşma sırasında arka planda
-            Terra’ya devredilir. Görüntü aktarımı ve ek ücret uyarısı uygulama içinde açıkça
-            gösterilir.
-          </p>
-        </SpotlightCard>
+        </div>
       </div>
     </section>
   );

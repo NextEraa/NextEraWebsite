@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, m, useScroll, useSpring, useTransform } from "framer-motion";
-import { Mic, MousePointerClick, ShieldCheck, Square } from "lucide-react";
+import { CursorClick, Microphone, ShieldCheck, StopCircle } from "@phosphor-icons/react";
 import { AnimatedTabs } from "./kit/AnimatedTabs";
 import { SpotlightCard } from "./kit/SpotlightCard";
 
@@ -54,19 +54,19 @@ const FLOW_STEPS = [
     step: "02",
     title: "Pencereyi seç ve paylaş",
     text: "Önce yerel önizleme açılır. Canlı akış onay kutusunu işaretlediğinde başlar.",
-    icon: MousePointerClick,
+    icon: CursorClick,
   },
   {
     step: "03",
     title: "Kısayolla veya simgeyle konuş",
     text: "Ctrl+Alt+Space veya yüzen simgeyle 30 saniyeye kadar konuşabilirsin.",
-    icon: Mic,
+    icon: Microphone,
   },
   {
     step: "04",
     title: "Tek hamlede durdur",
     text: "Ctrl+Alt+Backspace ya da Durdur düğmesi tüm akışı anında iptal eder.",
-    icon: Square,
+    icon: StopCircle,
   },
 ];
 
@@ -80,22 +80,22 @@ export function HowToUseSection() {
     offset: ["start end", "end start"],
   });
   const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 26, mass: 0.45 });
-  const frameY = useTransform(smooth, [0, 0.5, 1], [24, 0, -20]);
+  const frameY = useTransform(smooth, [0, 0.5, 1], [22, 0, -18]);
   const frameScale = useTransform(smooth, [0, 0.45, 1], [0.96, 1, 0.99]);
 
   return (
     <section
       id="nasil-calisir"
       aria-labelledby="how-to-use-heading"
-      className="relative overflow-x-clip border-b border-[var(--border-subtle)] py-20 sm:py-28"
+      className="relative overflow-x-clip border-b border-[var(--border-subtle)] py-24 sm:py-32"
     >
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-xl">
             <p className="font-mono text-xs text-[var(--accent-ice)]">Nasıl çalışır</p>
             <h2
               id="how-to-use-heading"
-              className="mt-2 font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+              className="mt-2 font-display text-3xl font-semibold tracking-tighter text-[var(--text-primary)] sm:text-4xl"
             >
               Üç farklı konuşma şekli, tek kısayol.
             </h2>
@@ -109,7 +109,7 @@ export function HowToUseSection() {
           />
         </div>
 
-        <div ref={visualRef} className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div ref={visualRef} className="mt-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <SpotlightCard className="p-6 sm:p-8 lg:col-span-5">
             <AnimatePresence mode="wait">
               <m.div
@@ -117,7 +117,7 @@ export function HowToUseSection() {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
+                transition={{ type: "spring", stiffness: 220, damping: 26 }}
               >
                 <span className="inline-flex rounded-full bg-[var(--accent-ice-soft)] px-3 py-1 font-mono text-xs text-[var(--accent-ice)]">
                   {current.route}
@@ -131,7 +131,7 @@ export function HowToUseSection() {
                   {current.onScreen}
                 </p>
 
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-3 max-w-[50ch] text-sm leading-relaxed text-[var(--text-secondary)]">
                   {current.detail}
                 </p>
               </m.div>
@@ -146,7 +146,7 @@ export function HowToUseSection() {
 
           <m.div
             style={{ y: frameY, scale: frameScale }}
-            className="overflow-hidden rounded-[22px] border border-[var(--border-default)] bg-[#0c0c0f] shadow-[var(--shadow-window)] lg:col-span-7"
+            className="overflow-hidden rounded-[22px] border border-[var(--border-default)] bg-[#090a0d] shadow-[var(--shadow-window)] lg:col-span-7"
           >
             <img
               src="/assets/desktop-overlay.png"
@@ -158,34 +158,39 @@ export function HowToUseSection() {
           </m.div>
         </div>
 
-        {/* Clean 4-step Windows flow */}
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Borderless hairline architectural rail (anti-card-overuse) */}
+        <div className="mt-16 grid grid-cols-1 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] md:grid-cols-2 md:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {FLOW_STEPS.map((item, idx) => {
             const Icon = item.icon;
             return (
               <m.div
                 key={item.step}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{
-                  duration: 0.4,
+                  type: "spring",
+                  stiffness: 160,
+                  damping: 24,
                   delay: idx * 0.05,
-                  ease: [0.22, 1, 0.36, 1],
                 }}
+                className="py-6 md:px-6 lg:first:pl-0 lg:last:pr-0"
               >
-                <SpotlightCard className="h-full p-5">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-[var(--accent-ice)]">{item.step}</span>
-                    <Icon className="h-4 w-4 text-[var(--text-muted)]" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-3 font-display text-base font-semibold text-[var(--text-primary)]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {item.text}
-                  </p>
-                </SpotlightCard>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs text-[var(--accent-ice)]">{item.step}</span>
+                  <Icon
+                    size={16}
+                    weight="regular"
+                    className="text-[var(--text-muted)]"
+                    aria-hidden="true"
+                  />
+                </div>
+                <h3 className="mt-4 font-display text-base font-semibold text-[var(--text-primary)]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {item.text}
+                </p>
               </m.div>
             );
           })}

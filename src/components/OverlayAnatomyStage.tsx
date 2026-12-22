@@ -70,7 +70,7 @@ export function OverlayAnatomyStage() {
     <section id="katmanlar" className="border-b border-[var(--border-subtle)]">
       {/* Desktop scroll-scrubbed stage */}
       <div ref={trackRef} className="relative hidden h-[280vh] lg:block">
-        <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden px-6 xl:px-10">
+        <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden px-6 xl:px-10">
           <m.div
             style={{ opacity: haloOpacity }}
             className="studio-spotlight pointer-events-none absolute inset-0"
