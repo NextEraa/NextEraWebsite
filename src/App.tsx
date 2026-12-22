@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { ScrollProgressBar } from "./components/kit/ScrollProgressBar";
+import { KineticMarquee } from "./components/kit/KineticMarquee";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { OverlayAnatomyStage } from "./components/OverlayAnatomyStage";
@@ -19,13 +21,15 @@ export default function App() {
   }, [theme]);
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="min-h-[100svh] bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <ScrollProgressBar />
       <Navbar
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
       />
       <main>
         <Hero />
+        <KineticMarquee />
         <OverlayAnatomyStage />
         <HowToUseSection />
         <ProvidersSection />

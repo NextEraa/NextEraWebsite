@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { AnimatePresence, m, useScroll, useSpring, useTransform } from "framer-motion";
 import { CursorClick, Microphone, ShieldCheck, StopCircle } from "@phosphor-icons/react";
 import { AnimatedTabs } from "./kit/AnimatedTabs";
+import { ParallaxTiltCard } from "./kit/ParallaxTiltCard";
 import { SpotlightCard } from "./kit/SpotlightCard";
 
 interface VoiceScenario {
@@ -80,8 +81,9 @@ export function HowToUseSection() {
     offset: ["start end", "end start"],
   });
   const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 26, mass: 0.45 });
-  const frameY = useTransform(smooth, [0, 0.5, 1], [22, 0, -18]);
-  const frameScale = useTransform(smooth, [0, 0.45, 1], [0.96, 1, 0.99]);
+  const frameY = useTransform(smooth, [0, 0.5, 1], [32, 0, -24]);
+  const frameRotateX = useTransform(smooth, [0, 0.45, 1], [8, 0, -3]);
+  const imgScale = useTransform(smooth, [0, 0.45, 1], [1.06, 1, 1.02]);
 
   return (
     <section
@@ -90,7 +92,13 @@ export function HowToUseSection() {
       className="relative overflow-x-clip border-b border-[var(--border-subtle)] py-24 sm:py-32"
     >
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <m.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ type: "spring", stiffness: 170, damping: 26 }}
+          className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+        >
           <div className="max-w-xl">
             <p className="font-mono text-xs text-[var(--accent-ice)]">Nasıl çalışır</p>
             <h2
@@ -107,19 +115,25 @@ export function HowToUseSection() {
             onChange={setActiveId}
             ariaLabel="Sesli komut örnekleri"
           />
-        </div>
+        </m.div>
 
         <div ref={visualRef} className="mt-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <SpotlightCard className="p-6 sm:p-8 lg:col-span-5">
             <AnimatePresence mode="wait">
               <m.div
                 key={current.id}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
+                initial={{ opacity: 0, y: 12, filter: "blur(4px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
                 transition={{ type: "spring", stiffness: 220, damping: 26 }}
               >
-                <span className="inline-flex rounded-full bg-[var(--accent-ice-soft)] px-3 py-1 font-mono text-xs text-[var(--accent-ice)]">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-ice-soft)] px-3 py-1 font-mono text-xs text-[var(--accent-ice)]">
+                  <m.span
+                    animate={{ scale: [1, 1.35, 1], opacity: [0.65, 1, 0.65] }}
+                    transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                    className="h-1.5 w-1.5 rounded-full bg-[var(--accent-ice)]"
+                    aria-hidden="true"
+                  />
                   {current.route}
                 </span>
 
@@ -144,44 +158,56 @@ export function HowToUseSection() {
             </div>
           </SpotlightCard>
 
+          {/* Curtain reveal + scroll 3D perspective + pointer tilt */}
           <m.div
-            style={{ y: frameY, scale: frameScale }}
-            className="overflow-hidden rounded-[22px] border border-[var(--border-default)] bg-[#090a0d] shadow-[var(--shadow-window)] lg:col-span-7"
+            style={{ y: frameY, rotateX: frameRotateX, transformPerspective: 1200 }}
+            initial={{ clipPath: "inset(8% 0% 0% 0% round 22px)", opacity: 0.65 }}
+            whileInView={{ clipPath: "inset(0% 0% 0% 0% round 22px)", opacity: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7"
           >
-            <img
-              src="/assets/desktop-overlay.png"
-              alt="NextEra masaüstü yerleşimi ve açık pencerenin yanındaki ekran yanıtı"
-              width={1200}
-              height={750}
-              className="block h-auto w-full"
-            />
+            <ParallaxTiltCard
+              maxTilt={4}
+              className="group overflow-hidden rounded-[22px] border border-[var(--border-default)] bg-[#090a0d] shadow-[var(--shadow-window)]"
+            >
+              <m.img
+                src="/assets/desktop-overlay.png"
+                alt="NextEra masaüstü yerleşimi ve açık pencerenin yanındaki ekran yanıtı"
+                width={1200}
+                height={750}
+                style={{ scale: imgScale }}
+                className="block h-auto w-full will-change-transform"
+              />
+            </ParallaxTiltCard>
           </m.div>
         </div>
 
-        {/* Borderless hairline architectural rail (anti-card-overuse) */}
+        {/* Borderless hairline architectural rail with staggered spring cascade */}
         <div className="mt-16 grid grid-cols-1 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] md:grid-cols-2 md:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {FLOW_STEPS.map((item, idx) => {
             const Icon = item.icon;
             return (
               <m.div
                 key={item.step}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{
                   type: "spring",
-                  stiffness: 160,
+                  stiffness: 170,
                   damping: 24,
-                  delay: idx * 0.05,
+                  delay: idx * 0.07,
                 }}
-                className="py-6 md:px-6 lg:first:pl-0 lg:last:pr-0"
+                whileHover={{ y: -3 }}
+                className="group py-6 transition-colors md:px-6 lg:first:pl-0 lg:last:pr-0"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs text-[var(--accent-ice)]">{item.step}</span>
                   <Icon
                     size={16}
                     weight="regular"
-                    className="text-[var(--text-muted)]"
+                    className="text-[var(--text-muted)] transition-transform duration-200 group-hover:scale-110 group-hover:text-[var(--accent-ice)]"
                     aria-hidden="true"
                   />
                 </div>

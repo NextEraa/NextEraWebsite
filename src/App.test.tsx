@@ -72,17 +72,19 @@ describe("NextEra website", () => {
     expect(await screen.findByText(/Arka planda derin inceleme/i)).toBeInTheDocument();
   });
 
-  it("filters providers by category", () => {
+  it("filters providers by category", async () => {
     renderApp();
 
     fireEvent.click(screen.getByRole("tab", { name: /^yerel$/i }));
     expect(screen.getByText("Ollama")).toBeInTheDocument();
-    expect(screen.queryByText("OpenAI")).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByText("OpenAI")).not.toBeInTheDocument();
+    });
 
     fireEvent.click(screen.getByRole("tab", { name: /abonelikler/i }));
-    expect(screen.getByText("ChatGPT · Codex")).toBeInTheDocument();
-    expect(screen.getByText("Google · Antigravity")).toBeInTheDocument();
-    expect(screen.getByText("Qwen Code")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "ChatGPT · Codex" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Google · Antigravity" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Qwen Code" })).toBeInTheDocument();
   });
 
   it("copies cargo command and displays copied state", async () => {
