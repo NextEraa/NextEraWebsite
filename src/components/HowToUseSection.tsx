@@ -1,8 +1,8 @@
-import { useRef, useState } from "react";
-import { AnimatePresence, m, useScroll, useSpring, useTransform } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, m } from "framer-motion";
 import { CursorClick, Microphone, ShieldCheck, StopCircle } from "@phosphor-icons/react";
 import { AnimatedTabs } from "./kit/AnimatedTabs";
-import { ParallaxTiltCard } from "./kit/ParallaxTiltCard";
+import { ImageRevealCurtain } from "./kit/ImageRevealCurtain";
 import { SpotlightCard } from "./kit/SpotlightCard";
 
 interface VoiceScenario {
@@ -75,16 +75,6 @@ export function HowToUseSection() {
   const [activeId, setActiveId] = useState<string>(SCENARIOS[0].id);
   const current = SCENARIOS.find((item) => item.id === activeId) ?? SCENARIOS[0];
 
-  const visualRef = useRef<HTMLDivElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: visualRef,
-    offset: ["start end", "end start"],
-  });
-  const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 26, mass: 0.45 });
-  const frameY = useTransform(smooth, [0, 0.5, 1], [32, 0, -24]);
-  const frameRotateX = useTransform(smooth, [0, 0.45, 1], [8, 0, -3]);
-  const imgScale = useTransform(smooth, [0, 0.45, 1], [1.06, 1, 1.02]);
-
   return (
     <section
       id="nasil-calisir"
@@ -103,7 +93,7 @@ export function HowToUseSection() {
             <p className="font-mono text-xs text-[var(--accent-ice)]">Nasıl çalışır</p>
             <h2
               id="how-to-use-heading"
-              className="mt-2 font-display text-3xl font-semibold tracking-tighter text-[var(--text-primary)] sm:text-4xl"
+              className="mt-2 font-display text-4xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl"
             >
               Üç farklı konuşma şekli, tek kısayol.
             </h2>
@@ -117,8 +107,8 @@ export function HowToUseSection() {
           />
         </m.div>
 
-        <div ref={visualRef} className="mt-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <SpotlightCard className="p-6 sm:p-8 lg:col-span-5">
+        <div className="mt-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <SpotlightCard className="p-7 sm:p-9 lg:col-span-5">
             <AnimatePresence mode="wait">
               <m.div
                 key={current.id}
@@ -127,7 +117,7 @@ export function HowToUseSection() {
                 exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
                 transition={{ type: "spring", stiffness: 220, damping: 26 }}
               >
-                <span className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-ice-soft)] px-3 py-1 font-mono text-xs text-[var(--accent-ice)]">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-ice-soft)] px-3.5 py-1 font-mono text-xs text-[var(--accent-ice)]">
                   <m.span
                     animate={{ scale: [1, 1.35, 1], opacity: [0.65, 1, 0.65] }}
                     transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
@@ -137,7 +127,7 @@ export function HowToUseSection() {
                   {current.route}
                 </span>
 
-                <p className="mt-5 font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
+                <p className="mt-5 font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
                   {current.spoken}
                 </p>
 
@@ -145,45 +135,30 @@ export function HowToUseSection() {
                   {current.onScreen}
                 </p>
 
-                <p className="mt-3 max-w-[50ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-3.5 max-w-[50ch] text-base leading-relaxed text-[var(--text-secondary)]">
                   {current.detail}
                 </p>
               </m.div>
             </AnimatePresence>
 
-            <div className="mt-6 flex flex-wrap gap-3 border-t border-[var(--border-subtle)] pt-4 font-mono text-xs text-[var(--text-muted)]">
+            <div className="mt-7 flex flex-wrap gap-3 border-t border-[var(--border-subtle)] pt-4 font-mono text-xs text-[var(--text-muted)]">
               <span>Ctrl+Alt+Space · Konuş</span>
               <span>·</span>
               <span>Ctrl+Alt+Backspace · Durdur</span>
             </div>
           </SpotlightCard>
 
-          {/* Curtain reveal + scroll 3D perspective + pointer tilt */}
-          <m.div
-            style={{ y: frameY, rotateX: frameRotateX, transformPerspective: 1200 }}
-            initial={{ clipPath: "inset(8% 0% 0% 0% round 22px)", opacity: 0.65 }}
-            whileInView={{ clipPath: "inset(0% 0% 0% 0% round 22px)", opacity: 1 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
-          >
-            <ParallaxTiltCard
-              maxTilt={4}
-              className="group overflow-hidden rounded-[22px] border border-[var(--border-default)] bg-[#090a0d] shadow-[var(--shadow-window)]"
-            >
-              <m.img
-                src="/assets/desktop-overlay.png"
-                alt="NextEra masaüstü yerleşimi ve açık pencerenin yanındaki ekran yanıtı"
-                width={1200}
-                height={750}
-                style={{ scale: imgScale }}
-                className="block h-auto w-full will-change-transform"
-              />
-            </ParallaxTiltCard>
-          </m.div>
+          <div className="lg:col-span-7">
+            <ImageRevealCurtain
+              src="/assets/desktop-overlay.png"
+              alt="NextEra masaüstü yerleşimi ve açık pencerenin yanındaki ekran yanıtı"
+              width={1200}
+              height={750}
+            />
+          </div>
         </div>
 
-        {/* Borderless hairline architectural rail with staggered spring cascade */}
+        {/* Borderless hairline architectural rail */}
         <div className="mt-16 grid grid-cols-1 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] md:grid-cols-2 md:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {FLOW_STEPS.map((item, idx) => {
             const Icon = item.icon;
@@ -205,13 +180,13 @@ export function HowToUseSection() {
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs text-[var(--accent-ice)]">{item.step}</span>
                   <Icon
-                    size={16}
+                    size={18}
                     weight="regular"
                     className="text-[var(--text-muted)] transition-transform duration-200 group-hover:scale-110 group-hover:text-[var(--accent-ice)]"
                     aria-hidden="true"
                   />
                 </div>
-                <h3 className="mt-4 font-display text-base font-semibold text-[var(--text-primary)]">
+                <h3 className="mt-4 font-display text-lg font-semibold text-[var(--text-primary)]">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
