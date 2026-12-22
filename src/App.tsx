@@ -1,12 +1,29 @@
+import { useEffect, useState } from "react";
+import { Navbar } from "./components/Navbar";
+import { Hero } from "./components/Hero";
+import { OverlayAnatomyStage } from "./components/OverlayAnatomyStage";
+
 export default function App() {
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    if (typeof window === "undefined") return "dark";
+    return localStorage.getItem("nextera-web-theme") === "light" ? "light" : "dark";
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("nextera-web-theme", theme);
+  }, [theme]);
+
   return (
-    <main className="min-h-screen flex items-center justify-center px-6">
-      <div className="max-w-xl text-center">
-        <h1 className="text-4xl font-semibold tracking-tight">NextEra</h1>
-        <p className="mt-3 text-[var(--text-secondary)]">
-          Sorunu sesli sor. Yanıtı masaüstünde oku.
-        </p>
-      </div>
-    </main>
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <Navbar
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+      />
+      <main>
+        <Hero />
+        <OverlayAnatomyStage />
+      </main>
+    </div>
   );
 }
