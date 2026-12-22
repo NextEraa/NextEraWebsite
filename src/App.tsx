@@ -2,6 +2,10 @@ import { useEffect, useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { OverlayAnatomyStage } from "./components/OverlayAnatomyStage";
+import { HowToUseSection } from "./components/HowToUseSection";
+import { ProvidersSection } from "./components/ProvidersSection";
+import { PrivacyAndInstallSection } from "./components/PrivacyAndInstallSection";
+import { Footer } from "./components/Footer";
 
 export default function App() {
   const [theme, setTheme] = useState<"dark" | "light">(() => {
@@ -23,7 +27,11 @@ export default function App() {
       <main>
         <Hero />
         <OverlayAnatomyStage />
+        <HowToUseSection />
+        <ProvidersSection />
+        <PrivacyAndInstallSection />
       </main>
+      <Footer />
     </div>
   );
 }
