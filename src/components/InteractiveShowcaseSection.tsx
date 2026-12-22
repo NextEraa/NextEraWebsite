@@ -47,18 +47,18 @@ export function InteractiveShowcaseSection() {
             </SpotlightCard>
           </div>
 
-          {/* Interactive BeforeAfterSlider */}
+          {/* Interactive BeforeAfterSlider (Dark vs Light exact pair) */}
           <div className="flex flex-col justify-center lg:col-span-7">
             <BeforeAfterSlider
-              beforeSrc="/assets/app-main.png"
-              afterSrc="/assets/desktop-overlay.png"
-              beforeAlt="NextEra ana kontrol penceresi"
-              afterAlt="NextEra masaüstü yerleşimi"
-              beforeLabel="Ana pencere"
-              afterLabel="Masaüstü yerleşimi"
+              beforeSrc="/assets/app-theme-dark.png"
+              afterSrc="/assets/app-theme-light.png"
+              beforeAlt="NextEra koyu tema görünümü"
+              afterAlt="NextEra açık tema görünümü"
+              beforeLabel="Koyu tema"
+              afterLabel="Açık tema"
             />
             <p className="mt-3 text-center font-mono text-xs text-[var(--text-muted)]">
-              Çizgiyi sağa veya sola sürükleyerek iki görünümü karşılaştır
+              Çizgiyi sağa veya sola sürükleyerek koyu ve açık temayı karşılaştır
             </p>
           </div>
         </div>
