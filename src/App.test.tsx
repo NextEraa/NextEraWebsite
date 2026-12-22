@@ -17,12 +17,16 @@ describe("NextEra website", () => {
     document.documentElement.dataset.theme = "";
   });
 
-  it("renders main landmarks and real app capture assets", () => {
-    renderApp();
+  it("renders main landmarks, promo video and real app capture assets", () => {
+    const { container } = renderApp();
 
     expect(screen.getByRole("banner")).toBeInTheDocument();
     expect(screen.getByRole("main")).toBeInTheDocument();
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+
+    const video = container.querySelector("video");
+    expect(video).toBeInTheDocument();
+    expect(video?.getAttribute("src")).toBe("/assets/nextera-demo.mp4");
 
     const images = screen.getAllByRole("img");
     const sources = images.map((img) => img.getAttribute("src"));
@@ -42,15 +46,14 @@ describe("NextEra website", () => {
     expect(localStorage.getItem("nextera-web-theme")).toBe("light");
   });
 
-  it("switches hero preview between app window and desktop layout", () => {
+  it("switches hero preview between promo video, app window and desktop layout", async () => {
     renderApp();
 
     const desktopTab = screen.getByRole("tab", { name: /masaüstü yerleşimi/i });
     fireEvent.click(desktopTab);
 
     expect(desktopTab).toHaveAttribute("aria-selected", "true");
-    const sources = screen.getAllByRole("img").map((img) => img.getAttribute("src"));
-    expect(sources).toContain("/assets/desktop-overlay.png");
+    expect(await screen.findByAltText("NextEra masaüstü yerleşimi")).toBeInTheDocument();
   });
 
   it("switches interactive voice command scenarios", async () => {
