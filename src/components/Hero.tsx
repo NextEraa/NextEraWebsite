@@ -43,7 +43,7 @@ export function Hero() {
                 className="h-1.5 w-1.5 rounded-full bg-[var(--status-live)]"
                 aria-hidden="true"
               />
-              <span>Windows 10 / 11 · Rust + WebView2</span>
+              <span>Windows 10 / 11 · Masaüstü asistanı</span>
             </div>
 
             <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.07] tracking-[-0.035em] text-[var(--text-primary)] sm:text-5xl lg:text-[3.35rem]">
@@ -136,9 +136,6 @@ export function Hero() {
                   Masaüstü yerleşimi
                 </button>
               </div>
-              <span className="hidden font-mono text-xs text-[var(--text-muted)] sm:inline">
-                Gerçek Windows derlemesinden yakalandı
-              </span>
             </div>
 
             <div className="relative pb-6">
