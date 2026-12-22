@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { LayoutGroup, m } from "framer-motion";
-import { ArrowUpRight, Moon, Sun } from "lucide-react";
+import { ArrowUpRight, Moon, Sun } from "@phosphor-icons/react";
 
 interface NavbarProps {
   theme: "dark" | "light";
@@ -20,7 +20,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 px-4 pt-4 sm:px-8">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 rounded-full border border-[var(--border-default)] bg-[color-mix(in_srgb,var(--bg-surface)_80%,transparent)] px-3.5 shadow-[var(--shadow-card)] backdrop-blur-xl sm:px-5">
+      <div className="liquid-glass mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 rounded-full px-3.5 sm:px-5">
         <a
           href="#"
           className="inline-flex items-center gap-2.5 text-[var(--text-primary)] no-underline"
@@ -28,11 +28,11 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           <img
             src="/assets/nextera-logo.png"
             alt=""
-            width={28}
-            height={28}
-            className="h-7 w-7 object-contain"
+            width={26}
+            height={26}
+            className="h-6.5 w-6.5 object-contain"
           />
-          <span className="font-display text-base font-semibold tracking-tight">NextEra</span>
+          <span className="font-display text-sm font-semibold tracking-tight">NextEra</span>
         </a>
 
         <LayoutGroup id={navGroupId}>
@@ -53,7 +53,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                   {active && (
                     <m.span
                       layoutId="nk-nav-active-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      transition={{ type: "spring", stiffness: 360, damping: 32 }}
                       aria-hidden="true"
                       className="absolute inset-0 rounded-full bg-[var(--bg-elevated)]"
                     />
@@ -71,12 +71,12 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             onClick={onToggleTheme}
             aria-label={theme === "dark" ? "Açık temaya geç" : "Koyu temaya geç"}
             title={theme === "dark" ? "Açık temaya geç" : "Koyu temaya geç"}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] active:scale-[0.96]"
           >
             {theme === "dark" ? (
-              <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+              <Sun size={15} weight="regular" aria-hidden="true" />
             ) : (
-              <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+              <Moon size={15} weight="regular" aria-hidden="true" />
             )}
           </button>
 
@@ -84,10 +84,10 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             href="https://github.com/NextEraa/NextEra"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-8 items-center gap-1 rounded-full bg-[var(--accent-cta)] px-3.5 text-xs font-semibold text-[var(--accent-cta-fg)] transition-opacity hover:opacity-90"
+            className="inline-flex h-8 items-center gap-1 rounded-full bg-[var(--accent-cta)] px-3.5 text-xs font-semibold text-[var(--accent-cta-fg)] transition-opacity hover:opacity-90 active:scale-[0.98]"
           >
             <span>GitHub</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
           </a>
         </div>
       </div>

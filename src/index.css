@@ -3,62 +3,59 @@
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg-canvas: #0a0b0e;
+  --bg-canvas: #090a0d;
   --bg-surface: #111318;
-  --bg-elevated: #171a22;
+  --bg-elevated: #171a21;
   --bg-code: #0d0f14;
 
-  --text-primary: #f3f5f8;
-  --text-secondary: #a8b0be;
-  --text-muted: #70798a;
+  --text-primary: #f2f4f8;
+  --text-secondary: #9ea6b5;
+  --text-muted: #6c7587;
 
   --border-subtle: rgba(255, 255, 255, 0.075);
-  --border-default: rgba(255, 255, 255, 0.13);
-  --border-strong: rgba(255, 255, 255, 0.24);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
 
-  --accent-ice: #b8d4f8;
-  --accent-ice-soft: rgba(184, 212, 248, 0.12);
-  --accent-cta: #f3f5f8;
-  --accent-cta-fg: #0a0b0e;
+  /* Single desaturated accent (ice blue, <80% sat) */
+  --accent-ice: #9ec0ec;
+  --accent-ice-soft: rgba(158, 192, 236, 0.1);
+  --accent-cta: #f2f4f8;
+  --accent-cta-fg: #090a0d;
 
   --status-live: #4ade80;
-  --status-screen: #4497ff;
-  --status-warn: #fbbf24;
 
-  --shadow-window: 0 32px 90px rgba(0, 0, 0, 0.68), 0 2px 12px rgba(0, 0, 0, 0.38);
-  --shadow-card: 0 14px 40px rgba(0, 0, 0, 0.38);
+  --shadow-window: 0 28px 80px rgba(4, 6, 12, 0.62), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  --shadow-card: 0 14px 36px rgba(4, 6, 12, 0.34), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
 
-  --font-display: "Space Grotesk", "Segoe UI Variable Display", system-ui, sans-serif;
-  --font-sans: "DM Sans", "Segoe UI Variable Text", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --font-display: "Geist", "Segoe UI Variable Display", system-ui, sans-serif;
+  --font-sans: "Geist", "Segoe UI Variable Text", system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg-canvas: #f5f6f9;
+  --bg-canvas: #f7f8fa;
   --bg-surface: #ffffff;
-  --bg-elevated: #eceef4;
-  --bg-code: #f0f2f7;
+  --bg-elevated: #eef0f5;
+  --bg-code: #f1f3f7;
 
   --text-primary: #111318;
-  --text-secondary: #474f5e;
-  --text-muted: #6e7788;
+  --text-secondary: #4a5262;
+  --text-muted: #70798b;
 
   --border-subtle: rgba(17, 19, 24, 0.08);
-  --border-default: rgba(17, 19, 24, 0.14);
-  --border-strong: rgba(17, 19, 24, 0.25);
+  --border-default: rgba(17, 19, 24, 0.13);
+  --border-strong: rgba(17, 19, 24, 0.24);
 
-  --accent-ice: #2563eb;
-  --accent-ice-soft: rgba(37, 99, 235, 0.09);
+  --accent-ice: #2e5fa8;
+  --accent-ice-soft: rgba(46, 95, 168, 0.08);
   --accent-cta: #111318;
   --accent-cta-fg: #ffffff;
 
   --status-live: #16a34a;
-  --status-screen: #2563eb;
-  --status-warn: #d97706;
 
-  --shadow-window: 0 26px 76px rgba(17, 19, 24, 0.15), 0 2px 10px rgba(17, 19, 24, 0.06);
-  --shadow-card: 0 12px 34px rgba(17, 19, 24, 0.08);
+  --shadow-window: 0 24px 68px rgba(17, 19, 24, 0.12), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+  --shadow-card: 0 10px 28px rgba(17, 19, 24, 0.06), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
 }
 
 html {
@@ -75,7 +72,7 @@ body {
   width: 100%;
   margin: 0;
   padding: 0;
-  min-height: 100dvh;
+  min-height: 100svh;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   overflow-x: clip;
@@ -83,7 +80,7 @@ body {
 
 #root {
   width: 100%;
-  min-height: 100dvh;
+  min-height: 100svh;
 }
 
 h1,
@@ -105,39 +102,26 @@ pre,
   outline-offset: 2px;
 }
 
-.studio-spotlight {
-  background: radial-gradient(
-    ellipse 64% 48% at 50% 42%,
-    rgba(184, 212, 248, 0.14),
-    rgba(68, 151, 255, 0.035) 48%,
-    transparent 74%
-  );
+.liquid-glass {
+  background-color: color-mix(in srgb, var(--bg-surface) 78%, transparent);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(18px);
 }
 
-.studio-pedestal {
+.studio-spotlight {
   background: radial-gradient(
-    ellipse 52% 28% at 50% 82%,
-    rgba(184, 212, 248, 0.16),
-    rgba(68, 151, 255, 0.04) 55%,
-    transparent 80%
+    ellipse 58% 44% at 62% 38%,
+    rgba(158, 192, 236, 0.1),
+    transparent 72%
   );
 }
 
 :root[data-theme="light"] .studio-spotlight {
   background: radial-gradient(
-    ellipse 64% 48% at 50% 42%,
-    rgba(37, 99, 235, 0.09),
-    rgba(148, 178, 224, 0.04) 48%,
-    transparent 74%
-  );
-}
-
-:root[data-theme="light"] .studio-pedestal {
-  background: radial-gradient(
-    ellipse 52% 28% at 50% 82%,
-    rgba(37, 99, 235, 0.1),
-    rgba(148, 178, 224, 0.04) 55%,
-    transparent 80%
+    ellipse 58% 44% at 62% 38%,
+    rgba(46, 95, 168, 0.07),
+    transparent 72%
   );
 }
 
