@@ -58,8 +58,6 @@ export function OverlayAnatomyStage() {
   const noteY = useTransform(smooth, [0, 0.14, 0.44, 0.66, 0.94], [0, 0, 28, 28, 0]);
   const noteRotate = useTransform(smooth, [0, 0.14, 0.44, 0.66, 0.94], [0, 0, -1.4, -1.4, 0]);
 
-  const guideOpacity = useTransform(smooth, [0.16, 0.32, 0.68, 0.84], [0, 1, 1, 0]);
-  const guideScale = useTransform(smooth, [0.16, 0.34, 0.68, 0.84], [0.82, 1, 1, 0.9]);
   const calloutOpacity = useTransform(smooth, [0.2, 0.36, 0.66, 0.82], [0, 1, 1, 0]);
   const calloutLeftX = useTransform(smooth, [0.2, 0.36, 0.66, 0.82], [-14, 0, 0, -10]);
   const calloutRightX = useTransform(smooth, [0.2, 0.36, 0.66, 0.82], [14, 0, 0, 10]);
@@ -169,19 +167,6 @@ export function OverlayAnatomyStage() {
                   height={828}
                   className="block h-auto w-full"
                 />
-
-                {/* Layer 4: On-screen target guide marker preview */}
-                <m.div
-                  style={{ opacity: guideOpacity, scale: guideScale }}
-                  className="pointer-events-none absolute right-[15%] top-[35%] flex items-center gap-2"
-                >
-                  <span className="relative flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#66e4ff] bg-[#66e4ff]/10 shadow-[0_0_24px_rgba(102,228,255,0.45)]">
-                    <span className="h-2 w-2 rounded-full bg-[#66e4ff]" />
-                  </span>
-                  <span className="rounded-md border border-[#66e4ff]/40 bg-[#07182d]/90 px-2 py-0.5 font-mono text-[11px] text-[#b9f3ff]">
-                    Hedef · 8 sn
-                  </span>
-                </m.div>
               </m.div>
 
               {/* Layer 2: Real transparent Companion Orb cutout (cleanly inside right-center corridor) */}

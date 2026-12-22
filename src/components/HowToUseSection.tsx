@@ -229,21 +229,6 @@ export function HowToUseSection() {
                 height={750}
                 className="block h-auto w-full"
               />
-
-              {current.id === "pointer" && (
-                <m.div
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="pointer-events-none absolute left-[52%] top-[48%] flex items-center gap-2"
-                >
-                  <span className="relative flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#66e4ff] bg-[#66e4ff]/15 shadow-[0_0_28px_rgba(102,228,255,0.5)]">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#66e4ff]" />
-                  </span>
-                  <span className="rounded-md border border-[#66e4ff]/45 bg-[#07182d]/95 px-2.5 py-1 font-mono text-xs text-[#b9f3ff]">
-                    Kaydet · 8 sn
-                  </span>
-                </m.div>
-              )}
             </m.div>
 
             {/* Parallax transparent cutouts floating over the real capture */}
