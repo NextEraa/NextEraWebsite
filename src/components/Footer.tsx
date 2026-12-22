@@ -2,14 +2,14 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-[var(--border-subtle)] pt-12">
       <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-4 px-5 text-sm text-[var(--text-muted)] sm:flex-row sm:items-center sm:px-8">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-4">
           <img
             src="/assets/nextera-logo.png"
             alt="NextEra"
-            className="h-6 w-6 rounded object-contain"
+            width={56}
+            height={56}
+            className="h-14 w-14 scale-125 object-contain"
           />
-          <span className="font-display font-semibold text-[var(--text-primary)]">NextEra</span>
-          <span>·</span>
           <span>Apache-2.0 lisansı</span>
         </div>
 
