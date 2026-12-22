@@ -20,21 +20,19 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 px-4 pt-4 sm:px-8">
-      <div className="liquid-glass mx-auto flex min-h-[74px] max-w-5xl items-center justify-between gap-4 rounded-full px-5 py-2 sm:px-6">
+      <div className="liquid-glass mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 rounded-full px-3.5 sm:px-5">
         <a
           href="#"
-          className="inline-flex flex-col items-center justify-center gap-0.5 text-[var(--text-primary)] no-underline"
+          aria-label="NextEra ana sayfa"
+          className="inline-flex h-12 w-12 items-center justify-center no-underline"
         >
           <img
             src="/assets/nextera-logo.png"
-            alt=""
-            width={44}
-            height={44}
-            className="h-11 w-11 object-contain"
+            alt="NextEra"
+            width={48}
+            height={48}
+            className="h-12 w-12 object-contain"
           />
-          <span className="font-display text-[11px] font-semibold leading-none tracking-tight">
-            NextEra
-          </span>
         </a>
 
         <LayoutGroup id={navGroupId}>
