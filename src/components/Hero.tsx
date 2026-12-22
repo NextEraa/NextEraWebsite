@@ -32,26 +32,34 @@ export function Hero() {
   const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.45 });
   const copyY = useTransform(smooth, [0, 1], [0, -32]);
   const mediaY = useTransform(smooth, [0, 1], [0, 22]);
+  const wordmarkY = useTransform(smooth, [0, 1], [0, -48]);
 
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[88svh] items-center overflow-x-clip border-b border-[var(--border-subtle)] py-16 sm:py-24"
+      className="relative flex min-h-[88svh] flex-col justify-center overflow-x-clip border-b border-[var(--border-subtle)] pb-16 pt-6 sm:pb-24 sm:pt-10"
     >
       <div className="studio-spotlight pointer-events-none absolute inset-0" aria-hidden="true" />
+
+      {/* Giant architectural Soft Humanist wordmark bridging navbar and hero */}
+      <m.div
+        style={{ y: wordmarkY }}
+        aria-hidden="true"
+        className="pointer-events-none relative mx-auto mb-6 w-full max-w-[1400px] select-none px-4 text-center sm:mb-10 sm:px-8"
+      >
+        <p className="font-display text-[clamp(4.2rem,16vw,13.5rem)] font-bold leading-[0.84] tracking-[-0.045em] text-[var(--text-primary)]/[0.08] [mask-image:linear-gradient(to_bottom,black_45%,transparent_100%)]">
+          NextEra
+        </p>
+      </m.div>
 
       <div className="relative mx-auto w-full max-w-[1400px] px-5 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
           <m.div style={{ y: copyY }} className="lg:col-span-5">
-            <p className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              NextEra
-            </p>
-
             <m.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 180, damping: 24 }}
-              className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 px-4 py-1.5 text-sm font-medium text-[var(--text-secondary)]"
+              className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 px-4 py-1.5 text-sm font-medium text-[var(--text-secondary)]"
             >
               <span className="inline-flex h-3.5 items-center gap-[2.5px]" aria-hidden="true">
                 {WAVE_BARS.map((bar) => (
