@@ -179,7 +179,7 @@ export function OverlayAnatomyStage() {
                     <span className="h-2 w-2 rounded-full bg-[#66e4ff]" />
                   </span>
                   <span className="rounded-md border border-[#66e4ff]/40 bg-[#07182d]/90 px-2 py-0.5 font-mono text-[11px] text-[#b9f3ff]">
-                    guide.rs · 8 sn
+                    Hedef · 8 sn
                   </span>
                 </m.div>
               </m.div>
