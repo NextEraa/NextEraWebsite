@@ -17,16 +17,14 @@ describe("NextEra website", () => {
     document.documentElement.dataset.theme = "";
   });
 
-  it("renders main landmarks, promo video and real app capture assets", () => {
-    const { container } = renderApp();
+  it("renders main landmarks, interactive next-kit components and real app assets", () => {
+    renderApp();
 
     expect(screen.getByRole("banner")).toBeInTheDocument();
     expect(screen.getByRole("main")).toBeInTheDocument();
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
-
-    const video = container.querySelector("video");
-    expect(video).toBeInTheDocument();
-    expect(video?.getAttribute("src")).toBe("/assets/nextera-demo.mp4");
+    expect(screen.getByRole("toolbar", { name: /yüzen masaüstü kontrol çubuğu/i })).toBeInTheDocument();
+    expect(screen.getByRole("slider", { name: /karşılaştırması/i })).toBeInTheDocument();
 
     const images = screen.getAllByRole("img");
     const sources = images.map((img) => img.getAttribute("src"));
@@ -46,14 +44,26 @@ describe("NextEra website", () => {
     expect(localStorage.getItem("nextera-web-theme")).toBe("light");
   });
 
-  it("switches hero preview between promo video, app window and desktop layout", async () => {
+  it("switches hero ScrollTiltShowcase between app window and desktop layout", async () => {
     renderApp();
 
     const desktopTab = screen.getByRole("tab", { name: /masaüstü yerleşimi/i });
     fireEvent.click(desktopTab);
 
     expect(desktopTab).toHaveAttribute("aria-selected", "true");
-    expect(await screen.findByAltText("NextEra masaüstü yerleşimi")).toBeInTheDocument();
+    expect(await screen.findAllByAltText("NextEra masaüstü yerleşimi")).not.toHaveLength(0);
+  });
+
+  it("cycles DesktopAssistantWidget state on click and toggles FAQ items", async () => {
+    renderApp();
+
+    const orbButton = screen.getByRole("button", { name: /masaüstü asistan durumu/i });
+    fireEvent.click(orbButton);
+    expect(await screen.findByText(/ekrana yazıyor/i)).toBeInTheDocument();
+
+    const faqButton = screen.getByRole("button", { name: /gpt-6\.1 terra ne zaman devreye giriyor/i });
+    fireEvent.click(faqButton);
+    expect(faqButton).toHaveAttribute("aria-expanded", "true");
   });
 
   it("switches interactive voice command scenarios", async () => {
@@ -76,9 +86,9 @@ describe("NextEra website", () => {
     renderApp();
 
     fireEvent.click(screen.getByRole("tab", { name: /^yerel$/i }));
-    expect(screen.getByText("Ollama")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Ollama" })).toBeInTheDocument();
     await waitFor(() => {
-      expect(screen.queryByText("OpenAI")).not.toBeInTheDocument();
+      expect(screen.queryByRole("heading", { name: "OpenAI" })).not.toBeInTheDocument();
     });
 
     fireEvent.click(screen.getByRole("tab", { name: /abonelikler/i }));

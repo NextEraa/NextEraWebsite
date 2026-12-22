@@ -9,16 +9,15 @@
   --bg-code: #0d0f14;
 
   --text-primary: #f2f4f8;
-  --text-secondary: #9ea6b5;
-  --text-muted: #6c7587;
+  --text-secondary: #a8b1c0;
+  --text-muted: #768094;
 
-  --border-subtle: rgba(255, 255, 255, 0.075);
-  --border-default: rgba(255, 255, 255, 0.12);
-  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.24);
 
-  /* Single desaturated accent (ice blue, <80% sat) */
   --accent-ice: #9ec0ec;
-  --accent-ice-soft: rgba(158, 192, 236, 0.1);
+  --accent-ice-soft: rgba(158, 192, 236, 0.11);
   --accent-cta: #f2f4f8;
   --accent-cta-fg: #090a0d;
 
@@ -27,9 +26,10 @@
   --shadow-window: 0 28px 80px rgba(4, 6, 12, 0.62), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
   --shadow-card: 0 14px 36px rgba(4, 6, 12, 0.34), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
 
-  --font-display: "Geist", "Segoe UI Variable Display", system-ui, sans-serif;
-  --font-sans: "Geist", "Segoe UI Variable Text", system-ui, sans-serif;
-  --font-mono: "Geist Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  /* Soft Humanist preset from next-kit */
+  --font-display: "Sora", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, Consolas, monospace;
 }
 
 :root[data-theme="light"] {
@@ -41,7 +41,7 @@
 
   --text-primary: #111318;
   --text-secondary: #4a5262;
-  --text-muted: #70798b;
+  --text-muted: #6c7588;
 
   --border-subtle: rgba(17, 19, 24, 0.08);
   --border-default: rgba(17, 19, 24, 0.13);
@@ -60,6 +60,7 @@
 
 html {
   width: 100%;
+  font-size: 17px;
   scroll-behavior: smooth;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
@@ -103,7 +104,7 @@ pre,
 }
 
 .liquid-glass {
-  background-color: color-mix(in srgb, var(--bg-surface) 78%, transparent);
+  background-color: color-mix(in srgb, var(--bg-surface) 80%, transparent);
   border: 1px solid var(--border-default);
   box-shadow: var(--shadow-card);
   backdrop-filter: blur(18px);
@@ -112,7 +113,7 @@ pre,
 .studio-spotlight {
   background: radial-gradient(
     ellipse 58% 44% at 62% 38%,
-    rgba(158, 192, 236, 0.1),
+    rgba(158, 192, 236, 0.11),
     transparent 72%
   );
 }
