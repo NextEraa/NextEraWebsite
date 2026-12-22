@@ -32,6 +32,18 @@ describe("NextEra website", () => {
     expect(sources).toContain("/assets/app-reply-card.png");
   });
 
+  it("toggles between TR and EN languages and updates document lang", async () => {
+    renderApp();
+    expect(document.documentElement.lang).toBe("tr");
+
+    const langButton = screen.getByRole("button", { name: "Dili İngilizce yap" });
+    fireEvent.click(langButton);
+
+    expect(document.documentElement.lang).toBe("en");
+    expect(localStorage.getItem("nextera-web-lang")).toBe("en");
+    expect(await screen.findByText(/read the reply\./i)).toBeInTheDocument();
+  });
+
   it("toggles between dark and light theme and persists selection", () => {
     renderApp();
     expect(document.documentElement.dataset.theme).toBe("dark");

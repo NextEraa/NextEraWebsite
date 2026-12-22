@@ -1,82 +1,19 @@
 import { useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { Key, Laptop, Sparkle, TerminalWindow } from "@phosphor-icons/react";
+import { useLanguage } from "../i18n/translations";
 import { AnimatedTabs } from "./kit/AnimatedTabs";
 
 type ProviderCategory = "all" | "api" | "subscription" | "local";
 
-interface ProviderItem {
-  name: string;
-  category: Exclude<ProviderCategory, "all">;
-  categoryLabel: string;
-  auth: string;
-  note: string;
-}
-
-const PROVIDERS: ProviderItem[] = [
-  {
-    name: "Gemini Live",
-    category: "api",
-    categoryLabel: "API",
-    auth: "Gemini API anahtarı",
-    note: "Canlı ekran paylaşımı, sesli soru ve 80 ms ekran yanıt akışının ana motoru.",
-  },
-  {
-    name: "OpenAI",
-    category: "api",
-    categoryLabel: "API",
-    auth: "OpenAI API anahtarı",
-    note: "Standart sohbet yanıtları ve GPT-6.1 Terra arka plan incelemeleri için.",
-  },
-  {
-    name: "Qwen",
-    category: "api",
-    categoryLabel: "API",
-    auth: "DashScope API anahtarı",
-    note: "Alternatif bulut model seçeneği olarak doğrudan API ile bağlanır.",
-  },
-  {
-    name: "ChatGPT · Codex",
-    category: "subscription",
-    categoryLabel: "Abonelik",
-    auth: "codex login status",
-    note: "Mevcut Codex CLI oturumunu kullanır; ek API anahtarı girmeden Terra çalıştırabilir.",
-  },
-  {
-    name: "Google · Antigravity",
-    category: "subscription",
-    categoryLabel: "Abonelik",
-    auth: "agy login --status",
-    note: "Yerel Antigravity oturumunu okuyarak Google modellerine bağlanır.",
-  },
-  {
-    name: "Qwen Code",
-    category: "subscription",
-    categoryLabel: "Abonelik",
-    auth: "Qwen Code /auth",
-    note: "Qwen Code CLI oturumuyla doğrudan çalışır.",
-  },
-  {
-    name: "Ollama",
-    category: "local",
-    categoryLabel: "Yerel",
-    auth: "http://127.0.0.1:11434",
-    note: "Kendi bilgisayarındaki açık modelleri tamamen yerel ağda kullanır.",
-  },
-];
-
-const FILTERS: { id: ProviderCategory; label: string }[] = [
-  { id: "all", label: "Tümü (7)" },
-  { id: "api", label: "API" },
-  { id: "subscription", label: "Abonelikler" },
-  { id: "local", label: "Yerel" },
-];
-
 export function ProvidersSection() {
+  const { t } = useLanguage();
   const [filter, setFilter] = useState<ProviderCategory>("all");
 
   const visible =
-    filter === "all" ? PROVIDERS : PROVIDERS.filter((item) => item.category === filter);
+    filter === "all"
+      ? t.providers.items
+      : t.providers.items.filter((item) => item.category === filter);
 
   return (
     <section
@@ -93,24 +30,23 @@ export function ProvidersSection() {
             transition={{ type: "spring", stiffness: 170, damping: 26 }}
             className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start"
           >
-            <p className="font-mono text-xs text-[var(--accent-ice)]">Sağlayıcılar</p>
+            <p className="font-mono text-xs text-[var(--accent-ice)]">{t.providers.eyebrow}</p>
             <h2
               id="providers-heading"
               className="mt-2 font-display text-3xl font-semibold tracking-tighter text-[var(--text-primary)] sm:text-4xl"
             >
-              Kendi anahtarınla, mevcut aboneliğinle ya da yerelde.
+              {t.providers.title}
             </h2>
             <p className="mt-4 max-w-[42ch] text-sm leading-relaxed text-[var(--text-secondary)]">
-              Tek bir modele kilitlenmezsin. İstersen API anahtarı gir, istersen bilgisayarda zaten
-              açık olan CLI oturumlarını kullan.
+              {t.providers.description}
             </p>
 
             <div className="mt-6">
               <AnimatedTabs
-                tabs={FILTERS}
+                tabs={[...t.providers.filters]}
                 activeId={filter}
                 onChange={setFilter}
-                ariaLabel="Sağlayıcı kategorileri"
+                ariaLabel={t.providers.tabsAria}
               />
             </div>
 
@@ -121,15 +57,14 @@ export function ProvidersSection() {
             >
               <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--accent-ice)]">
                 <Sparkle size={14} weight="fill" aria-hidden="true" />
-                <span>Arka plan inceleme · GPT-6.1 Terra</span>
+                <span>{t.providers.terraTitle}</span>
               </div>
               <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Ayarlardan{" "}
+                {t.providers.terraBodyPre}
                 <strong className="font-medium text-[var(--text-primary)]">
-                  “Ayrıntılı incelemeleri Terra’ya yönlendir”
-                </strong>{" "}
-                seçeneğini açtığında, uzun kod veya hata analizleri konuşma sırasında arka planda
-                Terra’ya devredilir.
+                  {t.providers.terraBodyBold}
+                </strong>
+                {t.providers.terraBodyPost}
               </p>
             </m.div>
           </m.div>

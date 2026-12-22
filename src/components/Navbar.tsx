@@ -1,34 +1,37 @@
 import { useId, useState } from "react";
 import { AnimatePresence, LayoutGroup, m } from "framer-motion";
 import { ArrowUpRight, List, Moon, Sun, X } from "@phosphor-icons/react";
+import { useLanguage } from "../i18n/translations";
+import { assetUrl } from "../lib/assetUrl";
 
 interface NavbarProps {
   theme: "dark" | "light";
   onToggleTheme: () => void;
 }
 
-const NAV_LINKS = [
-  { id: "katmanlar", href: "#katmanlar", label: "Katmanlar" },
-  { id: "nasil-calisir", href: "#nasil-calisir", label: "Nasıl çalışır" },
-  { id: "saglayicilar", href: "#saglayicilar", label: "Sağlayıcılar" },
-  { id: "kurulum", href: "#kurulum", label: "Kurulum" },
-];
-
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+  const { locale, setLocale, t } = useLanguage();
   const [activeId, setActiveId] = useState<string>("katmanlar");
   const [mobileOpen, setMobileOpen] = useState(false);
   const navGroupId = useId();
+
+  const navLinks = [
+    { id: "katmanlar", href: "#katmanlar", label: t.nav.layers },
+    { id: "nasil-calisir", href: "#nasil-calisir", label: t.nav.howItWorks },
+    { id: "saglayicilar", href: "#saglayicilar", label: t.nav.providers },
+    { id: "kurulum", href: "#kurulum", label: t.nav.install },
+  ];
 
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-8 sm:pt-4">
       <div className="liquid-glass mx-auto flex h-[66px] max-w-5xl items-center justify-between gap-2 rounded-full px-3.5 sm:h-[76px] sm:gap-4 sm:px-6">
         <a
           href="#"
-          aria-label="NextEra ana sayfa"
+          aria-label={t.nav.homeAria}
           className="inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-visible no-underline sm:h-16 sm:w-16"
         >
           <img
-            src="/assets/nextera-logo.png"
+            src={assetUrl("assets/nextera-logo.png")}
             alt="NextEra"
             width={64}
             height={64}
@@ -37,8 +40,8 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </a>
 
         <LayoutGroup id={navGroupId}>
-          <nav aria-label="Ana gezinme" className="hidden items-center gap-1.5 md:flex">
-            {NAV_LINKS.map((link) => {
+          <nav aria-label={t.nav.mainNavAria} className="hidden items-center gap-1.5 md:flex">
+            {navLinks.map((link) => {
               const active = link.id === activeId;
               return (
                 <a
@@ -67,11 +70,27 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </LayoutGroup>
 
         <div className="flex items-center gap-2">
+          {/* TR / EN Language Switcher */}
+          <button
+            type="button"
+            onClick={() => setLocale(locale === "tr" ? "en" : "tr")}
+            aria-label={t.nav.langSwitchAria}
+            className="inline-flex h-10 cursor-pointer items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 px-3 font-mono text-xs font-semibold tracking-wide text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] active:scale-[0.95]"
+          >
+            <span className={locale === "tr" ? "text-[var(--text-primary)]" : "text-[var(--text-muted)]"}>
+              TR
+            </span>
+            <span className="mx-1 text-[var(--text-muted)]">/</span>
+            <span className={locale === "en" ? "text-[var(--text-primary)]" : "text-[var(--text-muted)]"}>
+              EN
+            </span>
+          </button>
+
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={theme === "dark" ? "Açık temaya geç" : "Koyu temaya geç"}
-            title={theme === "dark" ? "Açık temaya geç" : "Koyu temaya geç"}
+            aria-label={theme === "dark" ? t.nav.toLight : t.nav.toDark}
+            title={theme === "dark" ? t.nav.toLight : t.nav.toDark}
             className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] active:scale-[0.95]"
           >
             {theme === "dark" ? (
@@ -94,7 +113,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? "Menüyü kapat" : "Menüyü aç"}
+            aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={mobileOpen}
             className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 text-[var(--text-primary)] transition-colors active:scale-[0.95] md:hidden"
           >
@@ -107,18 +126,17 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </div>
       </div>
 
-      {/* Animated mobile dropdown menu */}
       <AnimatePresence>
         {mobileOpen && (
           <m.nav
-            aria-label="Mobil gezinme"
+            aria-label={t.nav.mobileNavAria}
             initial={{ opacity: 0, y: -10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
             className="liquid-glass mx-auto mt-2.5 flex max-w-5xl flex-col gap-1 rounded-3xl p-3 md:hidden"
           >
-            {NAV_LINKS.map((link) => (
+            {navLinks.map((link) => (
               <a
                 key={link.id}
                 href={link.href}

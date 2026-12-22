@@ -8,6 +8,7 @@ export interface BeforeAfterSliderProps {
   afterAlt: string;
   beforeLabel?: string;
   afterLabel?: string;
+  ariaLabel?: string;
 }
 
 export function BeforeAfterSlider({
@@ -17,6 +18,7 @@ export function BeforeAfterSlider({
   afterAlt,
   beforeLabel = "Uygulama penceresi",
   afterLabel = "Masaüstü yerleşimi",
+  ariaLabel = "Koyu ve açık tema karşılaştırması",
 }: BeforeAfterSliderProps) {
   const [percent, setPercent] = useState(50);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -59,7 +61,7 @@ export function BeforeAfterSlider({
       ref={containerRef}
       role="slider"
       tabIndex={0}
-      aria-label="Uygulama penceresi ve masaüstü yerleşimi karşılaştırması"
+      aria-label={ariaLabel}
       aria-valuemin={4}
       aria-valuemax={96}
       aria-valuenow={Math.round(percent)}

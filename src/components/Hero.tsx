@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, m, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDownRight, DownloadSimple } from "@phosphor-icons/react";
+import { useLanguage } from "../i18n/translations";
+import { assetUrl } from "../lib/assetUrl";
 import { BlurTextReveal } from "./kit/BlurTextReveal";
 import { WordRotate } from "./kit/WordRotate";
 import { AnimatedTabs } from "./kit/AnimatedTabs";
@@ -8,11 +10,6 @@ import { MagneticLink } from "./kit/MagneticButton";
 import { ScrollTiltShowcase } from "./kit/ScrollTiltShowcase";
 
 type PreviewView = "app" | "desktop";
-
-const VIEW_TABS: { id: PreviewView; label: string }[] = [
-  { id: "app", label: "Uygulama penceresi" },
-  { id: "desktop", label: "Masaüstü yerleşimi" },
-];
 
 const WAVE_BARS = [
   { id: "b1", delay: 0, peak: 1.0 },
@@ -22,8 +19,14 @@ const WAVE_BARS = [
 ];
 
 export function Hero() {
+  const { locale, t } = useLanguage();
   const [view, setView] = useState<PreviewView>("app");
   const sectionRef = useRef<HTMLElement | null>(null);
+
+  const viewTabs: { id: PreviewView; label: string }[] = [
+    { id: "app", label: t.hero.tabApp },
+    { id: "desktop", label: t.hero.tabDesktop },
+  ];
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -41,7 +44,6 @@ export function Hero() {
     >
       <div className="studio-spotlight pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      {/* Giant architectural Soft Humanist wordmark bridging navbar and hero */}
       <m.div
         style={{ y: wordmarkY }}
         aria-hidden="true"
@@ -76,18 +78,19 @@ export function Hero() {
                   />
                 ))}
               </span>
-              <span>Windows 10 / 11 · Masaüstü asistanı</span>
+              <span>{t.hero.badge}</span>
             </m.div>
 
             <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-5xl xl:text-[3.55rem]">
-              <BlurTextReveal as="span" text="Sorunu sesli sor." className="block" />
+              <BlurTextReveal key={`line1-${locale}`} as="span" text={t.hero.line1} className="block" />
               <span className="mt-1 block">
                 <WordRotate
-                  words={["Masaüstünde", "Ekranda", "Anında"]}
+                  key={`rot-${locale}`}
+                  words={[...t.hero.rotateWords]}
                   intervalMs={2600}
                 />
               </span>
-              <span className="mt-1 block">yanıtı oku.</span>
+              <span className="mt-1 block">{t.hero.line3}</span>
             </h1>
 
             <m.p
@@ -96,8 +99,7 @@ export function Hero() {
               transition={{ type: "spring", stiffness: 160, damping: 24, delay: 0.14 }}
               className="mt-6 max-w-[48ch] text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
             >
-              Kısayola basıp konuşursun. NextEra paylaştığın pencereyi görür, alttaki uygulamayı
-              bölmeden yanıtı masaüstündeki uygun bir boşluğa yazar.
+              {t.hero.description}
             </m.p>
 
             <m.div
@@ -116,14 +118,14 @@ export function Hero() {
                   className="transition-transform duration-200 group-hover:translate-y-[1px]"
                   aria-hidden="true"
                 />
-                <span>Windows için indir</span>
+                <span>{t.hero.ctaDownload}</span>
               </MagneticLink>
 
               <MagneticLink
                 href="#etkilesim"
                 className="group inline-flex h-12 items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)]/75 px-6 text-base font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)]"
               >
-                <span>Canlı dene</span>
+                <span>{t.hero.ctaTry}</span>
                 <ArrowDownRight
                   size={16}
                   weight="regular"
@@ -140,19 +142,19 @@ export function Hero() {
               className="mt-10 grid grid-cols-3 gap-2.5 border-t border-[var(--border-subtle)] pt-6 text-xs sm:gap-4 sm:text-sm"
             >
               <div>
-                <dt className="text-xs text-[var(--text-muted)]">Kısayol</dt>
+                <dt className="text-xs text-[var(--text-muted)]">{t.hero.metaShortcutLabel}</dt>
                 <dd className="mt-1 font-mono font-medium text-[var(--text-primary)]">
                   Ctrl+Alt+Space
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[var(--text-muted)]">Canlı akış</dt>
+                <dt className="text-xs text-[var(--text-muted)]">{t.hero.metaStreamLabel}</dt>
                 <dd className="mt-1 font-mono font-medium text-[var(--text-primary)]">
-                  1 kare / sn
+                  {t.hero.metaStreamValue}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[var(--text-muted)]">Lisans</dt>
+                <dt className="text-xs text-[var(--text-muted)]">{t.hero.metaLicenseLabel}</dt>
                 <dd className="mt-1 font-mono font-medium text-[var(--text-primary)]">
                   Apache-2.0
                 </dd>
@@ -160,14 +162,13 @@ export function Hero() {
             </m.dl>
           </m.div>
 
-          {/* ScrollTiltShowcase replaces video */}
           <m.div style={{ y: mediaY }} className="lg:col-span-7">
             <div className="mb-4 flex items-center justify-start lg:justify-end">
               <AnimatedTabs
-                tabs={VIEW_TABS}
+                tabs={viewTabs}
                 activeId={view}
                 onChange={setView}
-                ariaLabel="Uygulama görünümü"
+                ariaLabel={t.hero.tabsAria}
               />
             </div>
 
@@ -181,8 +182,8 @@ export function Hero() {
                   transition={{ type: "spring", stiffness: 220, damping: 28 }}
                 >
                   <ScrollTiltShowcase
-                    src="/assets/app-main.png"
-                    alt="NextEra masaüstü ana penceresi"
+                    src={assetUrl("assets/app-main.png")}
+                    alt={t.hero.altApp}
                     width={1176}
                     height={828}
                   />
@@ -196,8 +197,8 @@ export function Hero() {
                   transition={{ type: "spring", stiffness: 220, damping: 28 }}
                 >
                   <ScrollTiltShowcase
-                    src="/assets/desktop-overlay.png"
-                    alt="NextEra masaüstü yerleşimi"
+                    src={assetUrl("assets/desktop-overlay.png")}
+                    alt={t.hero.altDesktop}
                     width={1200}
                     height={750}
                   />
